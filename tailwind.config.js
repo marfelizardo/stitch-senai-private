@@ -5,13 +5,13 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'canvas-bg': '#F8FAFC',
+        'canvas-bg': '#F3EDE2',
         'surface': '#FFFFFF',
         'on-surface': '#0F172A',
-        'surface-muted': '#F1F5F9',
+        'surface-muted': '#EAE2D3',
         'on-surface-muted': '#475569',
-        'outline': '#E2E8F0',
-        'outline-strong': '#CBD5E1',
+        'outline': '#DFD5C5',
+        'outline-strong': '#C9BCA7',
         'primary': '#0F172A',
         'on-primary': '#FFFFFF',
         'primary-muted': '#1E293B',
