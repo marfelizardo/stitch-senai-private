@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Vendedor — StageGear</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body min-h-screen flex flex-col antialiased">
+
+  <!-- Top Navigation Bar (Shell Parity) -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-xl">
+      <!-- Brand Logo -->
+      <a href="../marketplace/StageGearMarketplace.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+        <span class="w-9 h-9 rounded bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.5C7.6 2.5 4.5 5.4 4.5 9.6C4.5 14.3 8.9 19.6 11.2 21.3C11.7 21.7 12.3 21.7 12.8 21.3C15.1 19.6 19.5 14.3 19.5 9.6C19.5 5.4 16.4 2.5 12 2.5Z" fill="#F97316"></path>
+            <path d="M8.5 10.5V12.5M11 8.5V14.5M13.5 9.5V13.5M16 10.8V12.2" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">StageGear</span>
+      </a>
+
+      <!-- Central Search Bar -->
+      <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center flex-1 max-w-xl">
+        <span class="material-symbols-outlined absolute left-3.5 text-on-surface-muted text-title-md pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" aria-label="Buscar equipamentos" placeholder="Buscar guitarras, pedais, interfaces, microfones..." class="w-full pl-10 pr-24 py-2 rounded bg-surface-muted border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none transition-colors duration-state-change">
+        <button type="submit" aria-label="Buscar" class="absolute right-1.5 px-3 py-1 rounded-sm bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="text-label-sm">Buscar</span>
+        </button>
+      </form>
+
+      <!-- Right-side Actions -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <a href="../sell-gear/StageGearSellGear.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden md:inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-surface hover:bg-surface-muted text-on-surface border border-outline hover:border-outline-strong font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,border-color,box-shadow] duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Anunciar Equipamento</span>
+        </a>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Favoritos" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface hover:bg-surface-muted text-on-surface border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+        </button>
+
+        <a href="../shopping-cart/StageGearShoppingCart.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Carrinho de compras com 2 itens" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface hover:bg-surface-muted text-on-surface border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-accent text-on-accent font-headline">
+            <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">2</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Seller Profile Header -->
+    <section class="bg-surface border border-outline rounded-md p-6 flex flex-wrap items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-lg">
+        <div class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-lg shrink-0">
+          EP
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Estúdio Paulista Gear
+            </h1>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-soft text-on-success-soft font-label">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm" class="text-label-sm">Vendedor Verificado</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">
+            São Paulo, SP • 4.9 ★ (42 vendas concluídas) • Tempo de resposta: 15 min
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../sell-gear/StageGearSellGear.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent hover:-translate-y-0.5 active:translate-y-0 hover:shadow-md transition-[transform,background-color,box-shadow] duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Novo Anúncio</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4 KPI Metric Cards -->
+    <section aria-label="Resumo de desempenho" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+      <div class="bg-surface border border-outline rounded-md p-5 flex flex-col gap-gutter-xs hover:-translate-y-0.5 hover:shadow-md hover:border-accent/50 transition-[transform,box-shadow,border-color] duration-state-change">
+        <div class="flex items-center justify-between text-on-surface-muted">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Anúncios Ativos</span>
+          <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">inventory_2</span>
+        </div>
+        <p id="kpi-active-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">4</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-success">+1 publicado esta semana</p>
+      </div>
+
+      <div class="bg-surface border border-outline rounded-md p-5 flex flex-col gap-gutter-xs hover:-translate-y-0.5 hover:shadow-md hover:border-accent/50 transition-[transform,box-shadow,border-color] duration-state-change">
+        <div class="flex items-center justify-between text-on-surface-muted">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Vendas no Mês</span>
+          <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">payments</span>
+        </div>
+        <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">R$ 14.280,00</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">3 pedidos concluídos</p>
+      </div>
+
+      <div class="bg-surface border border-outline rounded-md p-5 flex flex-col gap-gutter-xs hover:-translate-y-0.5 hover:shadow-md hover:border-accent/50 transition-[transform,box-shadow,border-color] duration-state-change">
+        <div class="flex items-center justify-between text-on-surface-muted">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Saldo Disponível</span>
+          <span class="material-symbols-outlined text-title-lg text-success" aria-hidden="true">account_balance_wallet</span>
+        </div>
+        <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">R$ 5.105,70</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-success">Liberado para saque Pix</p>
+      </div>
+
+      <div class="bg-surface border border-outline rounded-md p-5 flex flex-col gap-gutter-xs hover:-translate-y-0.5 hover:shadow-md hover:border-accent/50 transition-[transform,box-shadow,border-color] duration-state-change">
+        <div class="flex items-center justify-between text-on-surface-muted">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Visualizações (30d)</span>
+          <span class="material-symbols-outlined text-title-lg text-on-surface-muted" aria-hidden="true">visibility</span>
+        </div>
+        <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">1.284</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">38 contatos via WhatsApp</p>
+      </div>
+    </section>
+
+    <!-- Tabs & Management Tables -->
+    <section class="bg-surface border border-outline rounded-md overflow-hidden flex flex-col">
+      <!-- Tab Bar -->
+      <div class="px-6 pt-4 border-b border-outline flex items-center justify-between flex-wrap gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg" role="tablist" aria-label="Gerenciamento do vendedor">
+          <button type="button" role="tab" aria-selected="true" data-tab="listings" class="dash-tab pb-3.5 border-b-2 border-accent font-headline text-label-lg text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Meus Anúncios (4)</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="sales" class="dash-tab pb-3.5 border-b-2 border-transparent font-headline text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Vendas &amp; Envios (3)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Panel 1: Active Listings -->
+      <div id="panel-listings" class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-canvas-bg border-b border-outline">
+            <tr>
+              <th scope="col" data-design-text-token="label-sm" class="px-6 py-3 font-label text-label-sm text-on-surface-muted">Equipamento</th>
+              <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-on-surface-muted">Condição</th>
+              <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-on-surface-muted">Preço</th>
+              <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-on-surface-muted">Visualizações</th>
+              <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-on-surface-muted">Status</th>
+              <th scope="col" data-design-text-token="label-sm" class="px-6 py-3 font-label text-label-sm text-on-surface-muted text-right">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline">
+            <!-- Row 1 -->
+            <tr class="hover:bg-canvas-bg/60 transition-colors duration-state-change">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-gutter-md">
+                  <img src="../../images/prod_fender_strat.jpg" alt="Fender Player Stratocaster HSS" class="w-14 h-11 rounded border border-outline object-cover shrink-0">
+                  <div>
+                    <a href="../product-details/StageGearProductDetails.html" class="font-headline text-label-lg text-on-surface hover:underline">
+                      Fender Player Stratocaster HSS
+                    </a>
+                    <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">ID #SG-8492</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Seminovo</span>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tabular-nums">R$ 5.890,00</span>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">412</span>
+              </td>
+              <td class="px-4 py-4">
+                <span class="status-pill inline-flex items-center px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">
+                  Ativo
+                </span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <div class="inline-flex items-center gap-gutter-sm">
+                  <a href="../sell-gear/StageGearSellGear.html" class="px-3 py-1.5 rounded bg-surface hover:bg-surface-muted border border-outline text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                    Editar
+                  </a>
+                  <button type="button" class="toggle-listing-btn px-3 py-1.5 rounded bg-surface-muted hover:bg-outline text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                    Pausar
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr class="hover:bg-canvas-bg/60 transition-colors duration-state-change">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-gutter-md">
+                  <img src="../../images/prod_tube_amp.jpg" alt="Fender Blues Junior IV" class="w-14 h-11 rounded border border-outline object-cover shrink-0">
+                  <div>
+                    <p data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Fender Blues Junior IV</p>
+                    <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">ID #SG-8410</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Seminovo</span>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tabular-nums">R$ 5.490,00</span>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">328</span>
+              </td>
+              <td class="px-4 py-4">
+                <span class="status-pill inline-flex items-center px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">
+                  Ativo
+                </span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <div class="inline-flex items-center gap-gutter-sm">
+                  <a href="../sell-gear/StageGearSellGear.html" class="px-3 py-1.5 rounded bg-surface hover:bg-surface-muted border border-outline text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                    Editar
+                  </a>
+                  <button type="button" class="toggle-listing-btn px-3 py-1.5 rounded bg-surface-muted hover:bg-outline text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                    Pausar
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 3 -->
+            <tr class="hover:bg-canvas-bg/60 transition-colors duration-state-change">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-gutter-md">
+                  <img src="../../images/prod_roland_synth.jpg" alt="Roland Juno-DS61 Sintetizador" class="w-14 h-11 rounded border border-outline object-cover shrink-0">
+                  <div>
+                    <p data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Roland Juno-DS61 Sintetizador</p>
+                    <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">ID #SG-8375</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Seminovo</span>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tabular-nums">R$ 4.650,00</span>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">290</span>
+              </td>
+              <td class="px-4 py-4">
+                <span class="status-pill inline-flex items-center px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">
+                  Ativo
+                </span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <div class="inline-flex items-center gap-gutter-sm">
+                  <a href="../sell-gear/StageGearSellGear.html" class="px-3 py-1.5 rounded bg-surface hover:bg-surface-muted border border-outline text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                    Editar
+                  </a>
+                  <button type="button" class="toggle-listing-btn px-3 py-1.5 rounded bg-surface-muted hover:bg-outline text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                    Pausar
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 4 -->
+            <tr class="hover:bg-canvas-bg/60 transition-colors duration-state-change">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-gutter-md">
+                  <img src="../../images/prod_shure_mic.jpg" alt="Shure SM7B Microfone Estúdio" class="w-14 h-11 rounded border border-outline object-cover shrink-0">
+                  <div>
+                    <p data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Shure SM7B Microfone Estúdio</p>
+                    <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">ID #SG-8304</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Novo</span>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tabular-nums">R$ 3.190,00</span>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">254</span>
+              </td>
+              <td class="px-4 py-4">
+                <span class="status-pill inline-flex items-center px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">
+                  Ativo
+                </span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <div class="inline-flex items-center gap-gutter-sm">
+                  <a href="../sell-gear/StageGearSellGear.html" class="px-3 py-1.5 rounded bg-surface hover:bg-surface-muted border border-outline text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                    Editar
+                  </a>
+                  <button type="button" class="toggle-listing-btn px-3 py-1.5 rounded bg-surface-muted hover:bg-outline text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                    Pausar
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tab Panel 2: Sales & Shipping (hidden by default) -->
+      <div id="panel-sales" class="hidden overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-canvas-bg border-b border-outline">
+            <tr>
+              <th scope="col" data-design-text-token="label-sm" class="px-6 py-3 font-label text-label-sm text-on-surface-muted">Pedido</th>
+              <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-on-surface-muted">Comprador</th>
+              <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-on-surface-muted">Repasse Líquido</th>
+              <th scope="col" data-design-text-token="label-sm" class="px-4 py-3 font-label text-label-sm text-on-surface-muted">Status do Envio</th>
+              <th scope="col" data-design-text-token="label-sm" class="px-6 py-3 font-label text-label-sm text-on-surface-muted text-right">Ação</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline">
+            <tr>
+              <td class="px-6 py-4">
+                <p data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Fender Player Stratocaster HSS</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">#SG-2026-9041 • Hoje</p>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Rafael Mendes • São Paulo, SP</span>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tabular-nums">R$ 5.477,70</span>
+              </td>
+              <td class="px-4 py-4">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-accent-soft text-on-accent-soft font-label text-label-sm">
+                  Aguardando Envio
+                </span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <button type="button" class="px-3.5 py-1.5 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline text-label-sm transition-colors duration-state-change">
+                  Gerar Etiqueta
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="px-6 py-4">
+                <p data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Yamaha HS8 Monitor Ativo (Par)</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">#SG-2026-8994 • 3 dias atrás</p>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Lucas Ferreira • Campinas, SP</span>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tabular-nums">R$ 4.547,70</span>
+              </td>
+              <td class="px-4 py-4">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-muted text-on-surface font-label text-label-sm">
+                  Em Trânsito
+                </span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <button type="button" class="px-3.5 py-1.5 rounded bg-surface hover:bg-surface-muted border border-outline text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                  Ver Rastreio
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="px-6 py-4">
+                <p data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Boss BD-2 Blues Driver</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">#SG-2026-8912 • 12 dias atrás</p>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Mariana Costa • Curitiba, PR</span>
+              </td>
+              <td class="px-4 py-4">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tabular-nums">R$ 827,70</span>
+              </td>
+              <td class="px-4 py-4">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">
+                  Entregue
+                </span>
+              </td>
+              <td class="px-6 py-4 text-right">
+                <button type="button" class="px-3.5 py-1.5 rounded bg-surface hover:bg-surface-muted border border-outline text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                  Comprovante
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('.dash-tab'));
+      const panels = {
+        listings: document.getElementById('panel-listings'),
+        sales: document.getElementById('panel-sales')
+      };
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', function () {
+          const target = this.dataset.tab;
+          tabs.forEach(t => {
+            const active = t.dataset.tab === target;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('border-accent', active);
+            t.classList.toggle('text-on-surface', active);
+            t.classList.toggle('border-transparent', !active);
+            t.classList.toggle('text-on-surface-muted', !active);
+          });
+          Object.keys(panels).forEach(key => {
+            panels[key].classList.toggle('hidden', key !== target);
+          });
+        });
+      });
+
+      const kpiActive = document.getElementById('kpi-active-count');
+      document.querySelectorAll('.toggle-listing-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const row = this.closest('tr');
+          const pill = row.querySelector('.status-pill');
+          const isPaused = pill.textContent.trim() === 'Pausado';
+          if (isPaused) {
+            pill.textContent = 'Ativo';
+            pill.classList.remove('bg-surface-muted', 'text-on-surface-muted');
+            pill.classList.add('bg-success-soft', 'text-on-success-soft');
+            this.textContent = 'Pausar';
+          } else {
+            pill.textContent = 'Pausado';
+            pill.classList.remove('bg-success-soft', 'text-on-success-soft');
+            pill.classList.add('bg-surface-muted', 'text-on-surface-muted');
+            this.textContent = 'Ativar';
+          }
+          const activeRows = Array.from(document.querySelectorAll('.status-pill')).filter(p => p.textContent.trim() === 'Ativo').length;
+          kpiActive.textContent = String(activeRows);
+        });
+      });
+    })();
+  </script>
+
+
+  <script src="../../js/navigation.js"></script>
+</body></html>

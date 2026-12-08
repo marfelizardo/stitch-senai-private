@@ -1,0 +1,795 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StageGear — Marketplace de Instrumentos Musicais e Áudio Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    input[type="range"] {
+      accent-color: #F97316;
+    }
+  </style>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body min-h-screen flex flex-col antialiased">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-xl">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+        <span class="w-9 h-9 rounded bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <!-- Minimal guitar pick + soundwave mark -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.5C7.6 2.5 4.5 5.4 4.5 9.6C4.5 14.3 8.9 19.6 11.2 21.3C11.7 21.7 12.3 21.7 12.8 21.3C15.1 19.6 19.5 14.3 19.5 9.6C19.5 5.4 16.4 2.5 12 2.5Z" fill="#F97316"></path>
+            <path d="M8.5 10.5V12.5M11 8.5V14.5M13.5 9.5V13.5M16 10.8V12.2" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">StageGear</span>
+      </a>
+
+      <!-- Central Search Bar -->
+      <form id="header-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center flex-1 max-w-xl">
+        <span class="material-symbols-outlined absolute left-3.5 text-on-surface-muted text-title-md pointer-events-none" aria-hidden="true">search</span>
+        <input id="search-input-main" type="search" aria-label="Buscar equipamentos" placeholder="Buscar guitarras, pedais, interfaces, microfones..." class="w-full pl-10 pr-24 py-2 rounded bg-surface-muted border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none transition-colors duration-state-change">
+        <button type="submit" aria-label="Buscar" class="absolute right-1.5 px-3 py-1 rounded-sm bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="text-label-sm">Buscar</span>
+        </button>
+      </form>
+
+      <!-- Right-side Actions -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="btn-anunciar" class="hidden md:inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-surface hover:bg-surface-muted text-on-surface border border-outline hover:border-outline-strong font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,border-color,box-shadow] duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Anunciar Equipamento</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="btn-favorites" aria-label="Favoritos" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface hover:bg-surface-muted text-on-surface border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="btn-cart" aria-label="Carrinho de compras com 2 itens" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface hover:bg-surface-muted text-on-surface border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+          <span id="cart-badge-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-accent text-on-accent font-headline">
+            <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">2</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Compact Hero Banner -->
+    <section class="max-w-7xl mx-auto px-page-margin pt-gutter-xl">
+      <div class="relative rounded-lg overflow-hidden bg-primary border border-outline">
+        <img src="../../images/hero_studio_gear.jpg" alt="Equipamentos de estúdio e amplificador valvulado em iluminação quente" class="absolute inset-0 w-full h-full object-cover opacity-40">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/40"></div>
+
+        <div class="relative z-10 px-gutter-xl py-section md:px-10 md:py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-xl">
+          <div class="max-w-xl flex flex-col gap-gutter-md">
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-primary text-balance">
+              O seu próximo timbre está aqui
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-primary-muted text-pretty">
+              Instrumentos novos e seminovos verificados com compra segura
+            </p>
+            <div class="pt-gutter-xs flex items-center gap-gutter-md">
+              <a href="#catalogo" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary hover:-translate-y-0.5 active:translate-y-0 hover:shadow-md transition-[transform,background-color,box-shadow] duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Ver Ofertas</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hidden lg:flex items-center gap-gutter-lg bg-primary-muted/90 border border-outline-strong/20 rounded-md px-5 py-4 shrink-0">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-accent text-headline-md" aria-hidden="true">verified_user</span>
+              <div>
+                <p data-design-text-token="label-lg" class="font-headline text-label-lg text-on-primary">Compra Protegida</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-muted">Inspeção técnica garantida</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Area: 2-Column Grid (25% Filters Sidebar / 75% Product Grid) -->
+    <section id="catalogo" class="max-w-7xl mx-auto px-page-margin py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Sidebar: Filters (25% -> 3 of 12 cols) -->
+        <aside class="lg:col-span-3 bg-surface border border-outline rounded-md p-5 flex flex-col gap-gutter-xl">
+          <div class="flex items-center justify-between border-b border-outline pb-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Filtros</h2>
+            <button type="button" id="btn-clear-filters" class="font-label text-label-sm text-on-accent-soft hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+              Limpar Filtros
+            </button>
+          </div>
+
+          <!-- Categories Checklist -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Categorias</h3>
+            <div class="flex flex-col gap-gutter-sm" id="filter-categories">
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" value="cordas" class="filter-category rounded-sm border-outline-strong text-accent focus:ring-accent">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Cordas (Guitarras &amp; Violões)</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" value="teclados" class="filter-category rounded-sm border-outline-strong text-accent focus:ring-accent">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Teclados &amp; Synths</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" value="audio" class="filter-category rounded-sm border-outline-strong text-accent focus:ring-accent">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Áudio &amp; Estúdio</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" value="pedais" class="filter-category rounded-sm border-outline-strong text-accent focus:ring-accent">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Pedais &amp; Efeitos</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" value="bateria" class="filter-category rounded-sm border-outline-strong text-accent focus:ring-accent">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Bateria &amp; Percussão</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Condition Toggles -->
+          <div class="flex flex-col gap-gutter-md border-t border-outline pt-gutter-lg">
+            <h3 data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Estado de Conservação</h3>
+            <div class="flex flex-wrap gap-gutter-sm" id="filter-conditions">
+              <button type="button" data-condition="Novo" class="condition-toggle px-3 py-1.5 rounded-full border border-outline bg-surface-muted text-on-surface font-label text-label-sm hover:border-accent transition-colors duration-state-change">
+                Novo
+              </button>
+              <button type="button" data-condition="Seminovo" class="condition-toggle px-3 py-1.5 rounded-full border border-outline bg-surface-muted text-on-surface font-label text-label-sm hover:border-accent transition-colors duration-state-change">
+                Seminovo (Mint)
+              </button>
+              <button type="button" data-condition="Usado" class="condition-toggle px-3 py-1.5 rounded-full border border-outline bg-surface-muted text-on-surface font-label text-label-sm hover:border-accent transition-colors duration-state-change">
+                Usado
+              </button>
+            </div>
+          </div>
+
+          <!-- Price Range Slider -->
+          <div class="flex flex-col gap-gutter-md border-t border-outline pt-gutter-lg">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Faixa de Preço</h3>
+              <span id="price-range-value" data-design-text-token="label-md" class="font-label text-label-md text-on-accent-soft tabular-nums">Até R$ 15.000</span>
+            </div>
+            <input id="price-range-slider" type="range" min="100" max="15000" step="100" value="15000" aria-label="Preço máximo" class="w-full cursor-pointer">
+            <div class="flex items-center justify-between text-on-surface-muted">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">R$ 100</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">R$ 15.000</span>
+            </div>
+          </div>
+
+          <!-- Brand Checkboxes -->
+          <div class="flex flex-col gap-gutter-md border-t border-outline pt-gutter-lg">
+            <h3 data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Marcas</h3>
+            <div class="flex flex-col gap-gutter-sm" id="filter-brands">
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" value="Fender" class="filter-brand rounded-sm border-outline-strong text-accent focus:ring-accent">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Fender</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" value="Boss" class="filter-brand rounded-sm border-outline-strong text-accent focus:ring-accent">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Boss</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" value="Shure" class="filter-brand rounded-sm border-outline-strong text-accent focus:ring-accent">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Shure</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" value="Yamaha" class="filter-brand rounded-sm border-outline-strong text-accent focus:ring-accent">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Yamaha</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" value="Roland" class="filter-brand rounded-sm border-outline-strong text-accent focus:ring-accent">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Roland</span>
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Product Grid (75% -> 9 of 12 cols) -->
+        <div class="lg:col-span-9 flex flex-col gap-gutter-lg">
+          <!-- Top Bar: Results Count + Sort Dropdown -->
+          <div class="bg-surface border border-outline rounded-md px-5 py-3.5 flex flex-wrap items-center justify-between gap-gutter-md">
+            <p id="results-count" data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">
+              <strong class="font-headline">148</strong> equipamentos encontrados
+            </p>
+
+            <div class="flex items-center gap-gutter-sm">
+              <label for="sort-select" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Ordenar por:</label>
+              <select id="sort-select" class="rounded border-outline bg-surface-muted text-body-md text-on-surface font-label py-1.5 pl-3 pr-8 focus:border-accent focus:ring-accent">
+                <option value="relevantes">Mais relevantes</option>
+                <option value="menor-preco">Menor preço</option>
+                <option value="maior-preco">Maior preço</option>
+                <option value="recentes">Mais recentes</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 3-Column Responsive Product Grid -->
+          <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- Card 1: Fender Player Stratocaster -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-product-id="fender-strat" data-category="cordas" data-brand="Fender" data-condition="Seminovo" data-price="5890" class="product-card h-full bg-surface border border-outline hover:border-outline-strong rounded-md overflow-hidden flex flex-col transition-colors duration-state-change group hover:-translate-y-1 hover:shadow-lg hover:border-accent/60 transition-[transform,box-shadow,border-color] duration-surface-enter ease-surface-enter">
+              <div class="relative aspect-[4/3] bg-surface border-b border-outline overflow-hidden">
+                <img src="../../images/prod_fender_strat.jpg" alt="Guitarra Fender Player Stratocaster Sunburst" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <span data-component-id="badge-status-mint" data-component-type="badge" data-component-variant="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-primary text-on-primary font-label">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Seminovo</span>
+                </span>
+              </div>
+
+              <div class="p-4 flex-1 flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface group-hover:text-accent-hover transition-colors duration-state-change">
+                  Fender Player Stratocaster HSS
+                </h3>
+
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">Alder</span>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">Braço Maple</span>
+                </div>
+
+                <div class="mt-auto pt-gutter-sm flex flex-col gap-gutter-xs">
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">
+                    R$ 5.890,00
+                  </p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+                    <span>São Paulo, SP</span>
+                  </p>
+                </div>
+              </div>
+
+              <footer class="p-4 pt-0 flex items-center gap-gutter-sm">
+                <button type="button" data-quick-view="fender-strat" class="flex-1 px-3 py-2 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,box-shadow] duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Ver Detalhes</span>
+                </button>
+                <button type="button" data-whatsapp="Fender Player Stratocaster HSS" aria-label="Negociar Fender Player Stratocaster HSS no WhatsApp" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,box-shadow] duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-md" class="text-label-md">Negociar</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 2: Boss BD-2 Blues Driver -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-product-id="boss-bd2" data-category="pedais" data-brand="Boss" data-condition="Novo" data-price="890" class="product-card h-full bg-surface border border-outline hover:border-outline-strong rounded-md overflow-hidden flex flex-col transition-colors duration-state-change group hover:-translate-y-1 hover:shadow-lg hover:border-accent/60 transition-[transform,box-shadow,border-color] duration-surface-enter ease-surface-enter">
+              <div class="relative aspect-[4/3] bg-surface border-b border-outline overflow-hidden">
+                <img src="../../images/prod_boss_pedal.jpg" alt="Pedal Boss BD-2 Blues Driver" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <span data-component-id="badge-status-new" data-component-type="badge" data-component-variant="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-accent text-on-accent font-label">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Novo</span>
+                </span>
+              </div>
+
+              <div class="p-4 flex-1 flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface group-hover:text-accent-hover transition-colors duration-state-change">
+                  Boss BD-2 Blues Driver
+                </h3>
+
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">Overdrive</span>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">9V DC</span>
+                </div>
+
+                <div class="mt-auto pt-gutter-sm flex flex-col gap-gutter-xs">
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">
+                    R$ 890,00
+                  </p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+                    <span>Curitiba, PR</span>
+                  </p>
+                </div>
+              </div>
+
+              <footer class="p-4 pt-0 flex items-center gap-gutter-sm">
+                <button type="button" data-quick-view="boss-bd2" class="flex-1 px-3 py-2 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,box-shadow] duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Ver Detalhes</span>
+                </button>
+                <button type="button" data-whatsapp="Boss BD-2 Blues Driver" aria-label="Negociar Boss BD-2 Blues Driver no WhatsApp" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,box-shadow] duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-md" class="text-label-md">Negociar</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 3: Shure SM7B -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-product-id="shure-sm7b" data-category="audio" data-brand="Shure" data-condition="Novo" data-price="3190" class="product-card h-full bg-surface border border-outline hover:border-outline-strong rounded-md overflow-hidden flex flex-col transition-colors duration-state-change group hover:-translate-y-1 hover:shadow-lg hover:border-accent/60 transition-[transform,box-shadow,border-color] duration-surface-enter ease-surface-enter">
+              <div class="relative aspect-[4/3] bg-surface border-b border-outline overflow-hidden">
+                <img src="../../images/prod_shure_mic.jpg" alt="Microfone Dinâmico Shure SM7B" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <span data-component-id="badge-status-new" data-component-type="badge" data-component-variant="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-accent text-on-accent font-label">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Novo</span>
+                </span>
+              </div>
+
+              <div class="p-4 flex-1 flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface group-hover:text-accent-hover transition-colors duration-state-change">
+                  Shure SM7B Microfone Estúdio
+                </h3>
+
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">Cardioide</span>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">XLR</span>
+                </div>
+
+                <div class="mt-auto pt-gutter-sm flex flex-col gap-gutter-xs">
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">
+                    R$ 3.190,00
+                  </p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+                    <span>Belo Horizonte, MG</span>
+                  </p>
+                </div>
+              </div>
+
+              <footer class="p-4 pt-0 flex items-center gap-gutter-sm">
+                <button type="button" data-quick-view="shure-sm7b" class="flex-1 px-3 py-2 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,box-shadow] duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Ver Detalhes</span>
+                </button>
+                <button type="button" data-whatsapp="Shure SM7B Microfone Estúdio" aria-label="Negociar Shure SM7B Microfone Estúdio no WhatsApp" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,box-shadow] duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-md" class="text-label-md">Negociar</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 4: Fender Blues Junior IV -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-product-id="fender-blues-jr" data-category="cordas" data-brand="Fender" data-condition="Seminovo" data-price="5490" class="product-card h-full bg-surface border border-outline hover:border-outline-strong rounded-md overflow-hidden flex flex-col transition-colors duration-state-change group hover:-translate-y-1 hover:shadow-lg hover:border-accent/60 transition-[transform,box-shadow,border-color] duration-surface-enter ease-surface-enter">
+              <div class="relative aspect-[4/3] bg-surface border-b border-outline overflow-hidden">
+                <img src="../../images/prod_tube_amp.jpg" alt="Amplificador Valvulado Fender Blues Junior IV" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <span data-component-id="badge-status-mint" data-component-type="badge" data-component-variant="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-primary text-on-primary font-label">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Seminovo</span>
+                </span>
+              </div>
+
+              <div class="p-4 flex-1 flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface group-hover:text-accent-hover transition-colors duration-state-change">
+                  Fender Blues Junior IV
+                </h3>
+
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">Valvulado</span>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">15W</span>
+                </div>
+
+                <div class="mt-auto pt-gutter-sm flex flex-col gap-gutter-xs">
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">
+                    R$ 5.490,00
+                  </p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+                    <span>Rio de Janeiro, RJ</span>
+                  </p>
+                </div>
+              </div>
+
+              <footer class="p-4 pt-0 flex items-center gap-gutter-sm">
+                <button type="button" data-quick-view="fender-blues-jr" class="flex-1 px-3 py-2 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,box-shadow] duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Ver Detalhes</span>
+                </button>
+                <button type="button" data-whatsapp="Fender Blues Junior IV" aria-label="Negociar Fender Blues Junior IV no WhatsApp" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,box-shadow] duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-md" class="text-label-md">Negociar</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 5: Roland Juno-DS61 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-product-id="roland-juno" data-category="teclados" data-brand="Roland" data-condition="Seminovo" data-price="4650" class="product-card h-full bg-surface border border-outline hover:border-outline-strong rounded-md overflow-hidden flex flex-col transition-colors duration-state-change group hover:-translate-y-1 hover:shadow-lg hover:border-accent/60 transition-[transform,box-shadow,border-color] duration-surface-enter ease-surface-enter">
+              <div class="relative aspect-[4/3] bg-surface border-b border-outline overflow-hidden">
+                <img src="../../images/prod_roland_synth.jpg" alt="Sintetizador Roland Juno-DS61" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <span data-component-id="badge-status-mint" data-component-type="badge" data-component-variant="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-primary text-on-primary font-label">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Seminovo</span>
+                </span>
+              </div>
+
+              <div class="p-4 flex-1 flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface group-hover:text-accent-hover transition-colors duration-state-change">
+                  Roland Juno-DS61 Sintetizador
+                </h3>
+
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">61 Teclas</span>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">USB Áudio</span>
+                </div>
+
+                <div class="mt-auto pt-gutter-sm flex flex-col gap-gutter-xs">
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">
+                    R$ 4.650,00
+                  </p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+                    <span>Porto Alegre, RS</span>
+                  </p>
+                </div>
+              </div>
+
+              <footer class="p-4 pt-0 flex items-center gap-gutter-sm">
+                <button type="button" data-quick-view="roland-juno" class="flex-1 px-3 py-2 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,box-shadow] duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Ver Detalhes</span>
+                </button>
+                <button type="button" data-whatsapp="Roland Juno-DS61 Sintetizador" aria-label="Negociar Roland Juno-DS61 Sintetizador no WhatsApp" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,box-shadow] duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-md" class="text-label-md">Negociar</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 6: Yamaha HS8 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-product-id="yamaha-hs8" data-category="audio" data-brand="Yamaha" data-condition="Novo" data-price="4890" class="product-card h-full bg-surface border border-outline hover:border-outline-strong rounded-md overflow-hidden flex flex-col transition-colors duration-state-change group hover:-translate-y-1 hover:shadow-lg hover:border-accent/60 transition-[transform,box-shadow,border-color] duration-surface-enter ease-surface-enter">
+              <div class="relative aspect-[4/3] bg-surface border-b border-outline overflow-hidden">
+                <img src="../../images/prod_yamaha_monitor.jpg" alt="Monitor de Estúdio Yamaha HS8" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <span data-component-id="badge-status-new" data-component-type="badge" data-component-variant="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-accent text-on-accent font-label">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Novo</span>
+                </span>
+              </div>
+
+              <div class="p-4 flex-1 flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface group-hover:text-accent-hover transition-colors duration-state-change">
+                  Yamaha HS8 Monitor Ativo (Par)
+                </h3>
+
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">Bi-amplificado</span>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">120W</span>
+                </div>
+
+                <div class="mt-auto pt-gutter-sm flex flex-col gap-gutter-xs">
+                  <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">
+                    R$ 4.890,00
+                  </p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+                    <span>Campinas, SP</span>
+                  </p>
+                </div>
+              </div>
+
+              <footer class="p-4 pt-0 flex items-center gap-gutter-sm">
+                <button type="button" data-quick-view="yamaha-hs8" class="flex-1 px-3 py-2 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,box-shadow] duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Ver Detalhes</span>
+                </button>
+                <button type="button" data-whatsapp="Yamaha HS8 Monitor Ativo (Par)" aria-label="Negociar Yamaha HS8 Monitor Ativo (Par) no WhatsApp" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,box-shadow] duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-md" class="text-label-md">Negociar</span>
+                </button>
+              </footer>
+            </article>
+
+          </div>
+
+          <!-- Empty State (hidden by default) -->
+          <div id="empty-state" class="hidden bg-surface border border-outline rounded-md p-10 text-center flex-col items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-display-lg text-on-surface-muted" aria-hidden="true">search_off</span>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Nenhum equipamento encontrado</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-md mx-auto">
+              Tente ajustar os filtros de marca, condição ou aumentar a faixa de preço para ver mais anúncios.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Quick-View Detail Modal -->
+  <dialog id="quick-view-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-product-title" aria-describedby="modal-product-desc modal-product-body" class="w-full max-w-2xl rounded-lg bg-surface text-on-surface border border-outline p-0 shadow-2xl backdrop:bg-primary/60">
+    <header class="flex items-start justify-between gap-4 p-6 border-b border-outline">
+      <div>
+        <h2 id="modal-product-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+          Fender Player Stratocaster HSS
+        </h2>
+        <p id="modal-product-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted mt-1">
+          Ficha técnica verificada pelo StageGear
+        </p>
+      </div>
+      <button type="button" id="btn-close-modal" aria-label="Fechar" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-muted hover:bg-outline text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div id="modal-product-body" class="p-6 flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xl items-center">
+        <div class="aspect-[4/3] rounded border border-outline overflow-hidden bg-surface">
+          <img id="modal-product-img" src="../../images/prod_fender_strat.jpg" alt class="w-full h-full object-cover">
+        </div>
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+              <span id="modal-seller-rating" data-design-text-token="label-sm" class="text-label-sm tabular-nums">4.9 ★ (42 vendas)</span>
+            </span>
+          </div>
+          <p id="modal-product-price" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">
+            R$ 5.890,00
+          </p>
+          <p id="modal-product-location" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+            <span>São Paulo, SP</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Spec Table -->
+      <div class="border border-outline rounded overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <tbody class="divide-y divide-outline">
+            <tr class="bg-canvas-bg">
+              <th scope="row" data-design-text-token="label-md" class="px-4 py-2.5 font-label text-label-md text-on-surface-muted w-2/5">Marca</th>
+              <td id="spec-marca" data-design-text-token="body-md" class="px-4 py-2.5 font-body text-body-md text-on-surface font-medium">Fender</td>
+            </tr>
+            <tr class="bg-surface">
+              <th scope="row" data-design-text-token="label-md" class="px-4 py-2.5 font-label text-label-md text-on-surface-muted">Modelo</th>
+              <td id="spec-modelo" data-design-text-token="mono-sm" class="px-4 py-2.5 font-mono text-mono-sm text-on-surface">Player Stratocaster HSS</td>
+            </tr>
+            <tr class="bg-canvas-bg">
+              <th scope="row" data-design-text-token="label-md" class="px-4 py-2.5 font-label text-label-md text-on-surface-muted">Ano</th>
+              <td id="spec-ano" data-design-text-token="body-md" class="px-4 py-2.5 font-body text-body-md text-on-surface tabular-nums">2022</td>
+            </tr>
+            <tr class="bg-surface">
+              <th scope="row" data-design-text-token="label-md" class="px-4 py-2.5 font-label text-label-md text-on-surface-muted">Estado de Conservação</th>
+              <td id="spec-estado" data-design-text-token="body-md" class="px-4 py-2.5 font-body text-body-md text-on-surface">Seminovo (Mint)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer class="flex flex-wrap items-center justify-end gap-gutter-md p-6 border-t border-outline bg-canvas-bg">
+      <button type="button" id="btn-modal-close-footer" class="px-4 py-2.5 rounded bg-surface hover:bg-surface-muted border border-outline text-on-surface font-headline transition-colors duration-state-change">
+        <span data-design-text-token="label-lg" class="text-label-lg">Fechar</span>
+      </button>
+      <button type="button" id="btn-add-to-cart" class="px-5 py-2.5 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change">
+        <span data-design-text-token="label-lg" class="text-label-lg">Adicionar ao Carrinho</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      const PRODUCTS = {
+        'fender-strat': {
+          title: 'Fender Player Stratocaster HSS',
+          price: 'R$ 5.890,00',
+          location: 'São Paulo, SP',
+          image: '../../images/prod_fender_strat.jpg',
+          rating: '4.9 ★ (42 vendas)',
+          marca: 'Fender',
+          modelo: 'Player Stratocaster HSS',
+          ano: '2022',
+          estado: 'Seminovo (Mint)'
+        },
+        'boss-bd2': {
+          title: 'Boss BD-2 Blues Driver',
+          price: 'R$ 890,00',
+          location: 'Curitiba, PR',
+          image: '../../images/prod_boss_pedal.jpg',
+          rating: '5.0 ★ (118 vendas)',
+          marca: 'Boss',
+          modelo: 'BD-2 Blues Driver',
+          ano: '2025',
+          estado: 'Novo (Lacrado)'
+        },
+        'shure-sm7b': {
+          title: 'Shure SM7B Microfone Estúdio',
+          price: 'R$ 3.190,00',
+          location: 'Belo Horizonte, MG',
+          image: '../../images/prod_shure_mic.jpg',
+          rating: '4.9 ★ (67 vendas)',
+          marca: 'Shure',
+          modelo: 'SM7B Cardioide',
+          ano: '2025',
+          estado: 'Novo (Lacrado)'
+        },
+        'fender-blues-jr': {
+          title: 'Fender Blues Junior IV',
+          price: 'R$ 5.490,00',
+          location: 'Rio de Janeiro, RJ',
+          image: '../../images/prod_tube_amp.jpg',
+          rating: '4.8 ★ (29 vendas)',
+          marca: 'Fender',
+          modelo: 'Blues Junior IV 15W',
+          ano: '2021',
+          estado: 'Seminovo (Mint)'
+        },
+        'roland-juno': {
+          title: 'Roland Juno-DS61 Sintetizador',
+          price: 'R$ 4.650,00',
+          location: 'Porto Alegre, RS',
+          image: '../../images/prod_roland_synth.jpg',
+          rating: '4.9 ★ (19 vendas)',
+          marca: 'Roland',
+          modelo: 'JUNO-DS61',
+          ano: '2023',
+          estado: 'Seminovo (Mint)'
+        },
+        'yamaha-hs8': {
+          title: 'Yamaha HS8 Monitor Ativo (Par)',
+          price: 'R$ 4.890,00',
+          location: 'Campinas, SP',
+          image: '../../images/prod_yamaha_monitor.jpg',
+          rating: '5.0 ★ (84 vendas)',
+          marca: 'Yamaha',
+          modelo: 'HS8 Powered Studio Monitor',
+          ano: '2025',
+          estado: 'Novo (Lacrado)'
+        }
+      };
+
+      const cards = Array.from(document.querySelectorAll('.product-card'));
+      const grid = document.getElementById('product-grid');
+      const emptyState = document.getElementById('empty-state');
+      const resultsCount = document.getElementById('results-count');
+      const searchInput = document.getElementById('search-input-main');
+      const priceSlider = document.getElementById('price-range-slider');
+      const priceValueLabel = document.getElementById('price-range-value');
+      const sortSelect = document.getElementById('sort-select');
+      const clearBtn = document.getElementById('btn-clear-filters');
+      const conditionButtons = Array.from(document.querySelectorAll('.condition-toggle'));
+      const categoryCheckboxes = Array.from(document.querySelectorAll('.filter-category'));
+      const brandCheckboxes = Array.from(document.querySelectorAll('.filter-brand'));
+
+      let activeCondition = null;
+      let cartCount = 2;
+
+      function formatBRL(val) {
+        return 'Até R$ ' + Number(val).toLocaleString('pt-BR');
+      }
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        const maxPrice = Number(priceSlider.value);
+        const selectedCategories = categoryCheckboxes.filter(c => c.checked).map(c => c.value);
+        const selectedBrands = brandCheckboxes.filter(b => b.checked).map(b => b.value);
+
+        const isDefault =
+          !query &&
+          maxPrice === 15000 &&
+          !activeCondition &&
+          selectedCategories.length === 0 &&
+          selectedBrands.length === 0;
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+          const title = card.querySelector('h3').textContent.toLowerCase();
+          const brand = card.dataset.brand;
+          const cat = card.dataset.category;
+          const cond = card.dataset.condition;
+          const price = Number(card.dataset.price);
+
+          const matchesQuery = !query || title.includes(query) || brand.toLowerCase().includes(query);
+          const matchesPrice = price <= maxPrice;
+          const matchesCat = selectedCategories.length === 0 || selectedCategories.includes(cat);
+          const matchesBrand = selectedBrands.length === 0 || selectedBrands.includes(brand);
+          const matchesCond = !activeCondition || cond === activeCondition;
+
+          const show = matchesQuery && matchesPrice && matchesCat && matchesBrand && matchesCond;
+          card.classList.toggle('hidden', !show);
+          if (show) visibleCount++;
+        });
+
+        if (isDefault) {
+          resultsCount.innerHTML = '<strong class="font-headline">148</strong> equipamentos encontrados';
+        } else {
+          resultsCount.innerHTML = '<strong class="font-headline">' + visibleCount + '</strong> equipamentos encontrados';
+        }
+
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+        emptyState.classList.toggle('flex', visibleCount === 0);
+      }
+
+      priceSlider.addEventListener('input', function () {
+        priceValueLabel.textContent = formatBRL(this.value);
+        applyFilters();
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      document.getElementById('header-search-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        applyFilters();
+      });
+
+      categoryCheckboxes.forEach(cb => cb.addEventListener('change', applyFilters));
+      brandCheckboxes.forEach(cb => cb.addEventListener('change', applyFilters));
+
+      conditionButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+          const val = this.dataset.condition;
+          activeCondition = activeCondition === val ? null : val;
+          conditionButtons.forEach(b => {
+            const isActive = b.dataset.condition === activeCondition;
+            b.classList.toggle('bg-primary', isActive);
+            b.classList.toggle('text-on-primary', isActive);
+            b.classList.toggle('border-primary', isActive);
+            b.classList.toggle('bg-surface-muted', !isActive);
+            b.classList.toggle('text-on-surface', !isActive);
+          });
+          applyFilters();
+        });
+      });
+
+      sortSelect.addEventListener('change', function () {
+        const mode = this.value;
+        const sorted = [...cards].sort((a, b) => {
+          const pa = Number(a.dataset.price);
+          const pb = Number(b.dataset.price);
+          if (mode === 'menor-preco') return pa - pb;
+          if (mode === 'maior-preco') return pb - pa;
+          return 0;
+        });
+        sorted.forEach(el => grid.appendChild(el));
+      });
+
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        priceSlider.value = '15000';
+        priceValueLabel.textContent = 'Até R$ 15.000';
+        activeCondition = null;
+        conditionButtons.forEach(b => {
+          b.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+          b.classList.add('bg-surface-muted', 'text-on-surface');
+        });
+        categoryCheckboxes.forEach(cb => { cb.checked = false; });
+        brandCheckboxes.forEach(cb => { cb.checked = false; });
+        applyFilters();
+      });
+
+      // Quick-View Modal
+      const modal = document.getElementById('quick-view-modal');
+      const closeModalBtn = document.getElementById('btn-close-modal');
+      const closeFooterBtn = document.getElementById('btn-modal-close-footer');
+      const addToCartBtn = document.getElementById('btn-add-to-cart');
+      const cartBadge = document.getElementById('cart-badge-count').querySelector('span');
+
+      document.querySelectorAll('[data-quick-view]').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const item = PRODUCTS[this.dataset.quickView];
+          if (!item) return;
+          document.getElementById('modal-product-title').textContent = item.title;
+          document.getElementById('modal-product-img').src = item.image;
+          document.getElementById('modal-product-img').alt = item.title;
+          document.getElementById('modal-product-price').textContent = item.price;
+          document.getElementById('modal-product-location').querySelector('span:last-child').textContent = item.location;
+          document.getElementById('modal-seller-rating').textContent = item.rating;
+          document.getElementById('spec-marca').textContent = item.marca;
+          document.getElementById('spec-modelo').textContent = item.modelo;
+          document.getElementById('spec-ano').textContent = item.ano;
+          document.getElementById('spec-estado').textContent = item.estado;
+          modal.showModal();
+        });
+      });
+
+      closeModalBtn.addEventListener('click', () => modal.close());
+      closeFooterBtn.addEventListener('click', () => modal.close());
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) modal.close();
+      });
+
+      addToCartBtn.addEventListener('click', function () {
+        cartCount += 1;
+        cartBadge.textContent = String(cartCount);
+        document.getElementById('btn-cart').setAttribute('aria-label', 'Carrinho de compras com ' + cartCount + ' itens');
+        modal.close();
+      });
+    })();
+  </script>
+
+
+  <script src="../../js/navigation.js"></script>
+</body></html>

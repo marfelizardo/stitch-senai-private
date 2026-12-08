@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho de Compras — StageGear</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body min-h-screen flex flex-col antialiased">
+
+  <!-- Top Navigation Bar (Shell Parity) -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-xl">
+      <!-- Brand Logo -->
+      <a href="../marketplace/StageGearMarketplace.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+        <span class="w-9 h-9 rounded bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.5C7.6 2.5 4.5 5.4 4.5 9.6C4.5 14.3 8.9 19.6 11.2 21.3C11.7 21.7 12.3 21.7 12.8 21.3C15.1 19.6 19.5 14.3 19.5 9.6C19.5 5.4 16.4 2.5 12 2.5Z" fill="#F97316"></path>
+            <path d="M8.5 10.5V12.5M11 8.5V14.5M13.5 9.5V13.5M16 10.8V12.2" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">StageGear</span>
+      </a>
+
+      <!-- Central Search Bar -->
+      <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center flex-1 max-w-xl">
+        <span class="material-symbols-outlined absolute left-3.5 text-on-surface-muted text-title-md pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" aria-label="Buscar equipamentos" placeholder="Buscar guitarras, pedais, interfaces, microfones..." class="w-full pl-10 pr-24 py-2 rounded bg-surface-muted border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none transition-colors duration-state-change">
+        <button type="submit" aria-label="Buscar" class="absolute right-1.5 px-3 py-1 rounded-sm bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="text-label-sm">Buscar</span>
+        </button>
+      </form>
+
+      <!-- Right-side Actions -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden md:inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-surface hover:bg-surface-muted text-on-surface border border-outline hover:border-outline-strong font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,border-color,box-shadow] duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Anunciar Equipamento</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Favoritos" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface hover:bg-surface-muted text-on-surface border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="btn-cart" aria-label="Carrinho de compras com 2 itens" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface hover:bg-surface-muted text-on-surface border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+          <span id="cart-badge-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-accent text-on-accent font-headline">
+            <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">2</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Breadcrumb & Page Heading -->
+    <div class="flex flex-col gap-gutter-sm">
+      <nav aria-label="Navegação estrutural" class="flex items-center gap-gutter-sm text-on-surface-muted">
+        <a href="../marketplace/StageGearMarketplace.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Continuar comprando</span>
+        </a>
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Carrinho de Compras</span>
+      </nav>
+
+      <div class="flex flex-wrap items-baseline justify-between gap-gutter-md">
+        <h1 id="cart-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">
+          Seu Carrinho (2 itens)
+        </h1>
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success-soft text-on-success-soft font-label">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-sm" class="text-label-sm">Compra Segura StageGear</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- 2-Column Cart Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Column (8 cols): Cart Items + Shipping Estimator -->
+      <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
+
+        <!-- Cart Items List -->
+        <section id="cart-items-list" aria-label="Itens no carrinho" class="bg-surface border border-outline rounded-md divide-y divide-outline">
+
+          <!-- Item 1: Fender Player Stratocaster HSS -->
+          <article class="cart-item p-5 flex flex-col sm:flex-row gap-gutter-lg items-start sm:items-center hover:bg-canvas-bg/70 transition-colors duration-state-change" data-item-id="fender-strat" data-unit-price="5890">
+            <a href="../product-details/StageGearProductDetails.html" class="w-full sm:w-32 aspect-[4/3] rounded border border-outline overflow-hidden bg-surface shrink-0">
+              <img src="../../images/prod_fender_strat.jpg" alt="Fender Player Stratocaster HSS" class="w-full h-full object-cover">
+            </a>
+
+            <div class="flex-1 flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-component-id="badge-status-mint" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary text-on-primary font-label">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Seminovo</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Vendido por Estúdio Paulista Gear • São Paulo, SP
+                </span>
+              </div>
+
+              <a href="../product-details/StageGearProductDetails.html" class="hover:underline">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+                  Fender Player Stratocaster HSS — 3-Color Sunburst
+                </h2>
+              </a>
+
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                Alder • Braço Maple • Acompanha bag acolchoado
+              </p>
+
+              <div class="pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+                <!-- Quantity Stepper -->
+                <div class="inline-flex items-center border border-outline rounded bg-canvas-bg">
+                  <button type="button" data-qty-minus aria-label="Diminuir quantidade" class="w-8 h-8 inline-flex items-center justify-center text-on-surface hover:bg-surface-muted transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                  </button>
+                  <span data-qty-val data-design-text-token="label-md" class="w-8 text-center font-label text-label-md text-on-surface tabular-nums">1</span>
+                  <button type="button" data-qty-plus aria-label="Aumentar quantidade" class="w-8 h-8 inline-flex items-center justify-center text-on-surface hover:bg-surface-muted transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-gutter-lg">
+                  <p data-item-subtotal data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">
+                    R$ 5.890,00
+                  </p>
+                  <button type="button" data-remove-item aria-label="Remover Fender Player Stratocaster HSS" class="inline-flex items-center gap-gutter-xs text-on-surface-muted hover:text-error font-label text-label-sm transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                    <span data-design-text-token="label-sm">Remover</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 2: Boss BD-2 Blues Driver -->
+          <article class="cart-item p-5 flex flex-col sm:flex-row gap-gutter-lg items-start sm:items-center hover:bg-canvas-bg/70 transition-colors duration-state-change" data-item-id="boss-bd2" data-unit-price="890">
+            <a href="../marketplace/StageGearMarketplace.html" class="w-full sm:w-32 aspect-[4/3] rounded border border-outline overflow-hidden bg-surface shrink-0">
+              <img src="../../images/prod_boss_pedal.jpg" alt="Boss BD-2 Blues Driver" class="w-full h-full object-cover">
+            </a>
+
+            <div class="flex-1 flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-component-id="badge-status-new" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent text-on-accent font-label">
+                  <span data-design-text-token="label-sm" class="text-label-sm">Novo</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Vendido por AudioSul Pro • Curitiba, PR
+                </span>
+              </div>
+
+              <a href="../marketplace/StageGearMarketplace.html" class="hover:underline">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+                  Boss BD-2 Blues Driver
+                </h2>
+              </a>
+
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                Overdrive Analógico • 9V DC • Caixa e manual originais
+              </p>
+
+              <div class="pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+                <!-- Quantity Stepper -->
+                <div class="inline-flex items-center border border-outline rounded bg-canvas-bg">
+                  <button type="button" data-qty-minus aria-label="Diminuir quantidade" class="w-8 h-8 inline-flex items-center justify-center text-on-surface hover:bg-surface-muted transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                  </button>
+                  <span data-qty-val data-design-text-token="label-md" class="w-8 text-center font-label text-label-md text-on-surface tabular-nums">1</span>
+                  <button type="button" data-qty-plus aria-label="Aumentar quantidade" class="w-8 h-8 inline-flex items-center justify-center text-on-surface hover:bg-surface-muted transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-gutter-lg">
+                  <p data-item-subtotal data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">
+                    R$ 890,00
+                  </p>
+                  <button type="button" data-remove-item aria-label="Remover Boss BD-2 Blues Driver" class="inline-flex items-center gap-gutter-xs text-on-surface-muted hover:text-error font-label text-label-sm transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                    <span data-design-text-token="label-sm">Remover</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- Empty Cart State (hidden unless all items removed) -->
+        <section id="empty-cart-state" class="hidden bg-surface border border-outline rounded-md p-10 text-center flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-display-lg text-on-surface-muted" aria-hidden="true">shopping_cart</span>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Seu carrinho está vazio</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-md mx-auto">
+            Explore guitarras, pedais, microfones e sintetizadores verificados no catálogo StageGear.
+          </p>
+          <a href="../marketplace/StageGearMarketplace.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change hover:-translate-y-0.5 active:translate-y-0 hover:shadow-md transition-[transform,background-color,box-shadow] duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Explorar Catálogo</span>
+          </a>
+        </section>
+
+        <!-- Shipping / CEP Estimator -->
+        <section aria-label="Cálculo de frete e prazo" class="bg-surface border border-outline rounded-md p-6 flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-accent text-title-lg" aria-hidden="true">local_shipping</span>
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+                Calcular Frete e Prazo
+              </h2>
+            </div>
+
+            <form id="cep-form" class="flex items-center gap-gutter-sm">
+              <input type="text" id="cep-input" value="01310-100" aria-label="CEP de entrega" placeholder="00000-000" class="w-36 px-3 py-1.5 rounded bg-surface-muted border border-outline font-mono text-mono-sm text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+              <button type="submit" class="px-4 py-1.5 rounded bg-surface hover:bg-surface-muted border border-outline hover:border-outline-strong text-on-surface font-headline transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="text-label-md">Calcular</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex items-start gap-gutter-md p-4 rounded border border-accent bg-accent-soft/40 cursor-pointer">
+              <input type="radio" name="shipping" value="65" checked class="mt-0.5 text-accent focus:ring-accent">
+              <div class="flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Frete Segurado Expresso</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">R$ 65,00</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted mt-0.5">
+                  Entrega em 2 a 3 dias úteis • Embalagem reforçada
+                </p>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-gutter-md p-4 rounded border border-outline hover:border-outline-strong bg-surface cursor-pointer">
+              <input type="radio" name="shipping" value="45" class="mt-0.5 text-accent focus:ring-accent">
+              <div class="flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Transportadora Padrão</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">R$ 45,00</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted mt-0.5">
+                  Entrega em 5 a 7 dias úteis • Seguro total incluso
+                </p>
+              </div>
+            </label>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column (4 cols, sticky): Order Summary -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-surface border border-outline rounded-md p-6 flex flex-col gap-gutter-lg">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface border-b border-outline pb-gutter-md">
+          Resumo do Pedido
+        </h2>
+
+        <!-- Coupon Input -->
+        <form id="coupon-form" class="flex items-center gap-gutter-sm">
+          <input type="text" id="coupon-input" aria-label="Cupom de desconto" placeholder="Cupom de desconto" class="flex-1 px-3 py-2 rounded bg-surface-muted border border-outline text-body-sm text-on-surface placeholder:text-on-surface-muted focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+          <button type="submit" class="px-4 py-2 rounded bg-surface hover:bg-surface-muted border border-outline hover:border-outline-strong text-on-surface font-headline transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="text-label-md">Aplicar</span>
+          </button>
+        </form>
+
+        <!-- Totals Breakdown -->
+        <div class="flex flex-col gap-gutter-sm border-y border-outline py-gutter-lg">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Subtotal (<span id="summary-item-count">2</span> itens)</span>
+            <span id="summary-subtotal" data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">R$ 6.780,00</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Frete Segurado</span>
+            <span id="summary-shipping" data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">R$ 65,00</span>
+          </div>
+          <div id="discount-row" class="hidden items-center justify-between text-success">
+            <span data-design-text-token="body-md" class="font-body text-body-md">Desconto (STAGE10)</span>
+            <span id="summary-discount" data-design-text-token="body-md" class="font-body text-body-md tabular-nums">- R$ 0,00</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-baseline justify-between">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Total</span>
+            <span id="summary-total" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">R$ 6.845,00</span>
+          </div>
+          <p id="summary-installments" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-right tabular-nums">
+            ou 12x de R$ 570,42 sem juros
+          </p>
+        </div>
+
+        <!-- Checkout CTA -->
+        <div class="flex flex-col gap-gutter-sm">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="btn-checkout" class="w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 hover:-translate-y-0.5 active:translate-y-0 hover:shadow-md transition-[transform,background-color,box-shadow] duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Finalizar Compra</span>
+          </button>
+
+          <a href="../marketplace/StageGearMarketplace.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-surface hover:bg-surface-muted text-on-surface border border-outline hover:border-outline-strong font-headline transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Continuar Comprando</span>
+          </a>
+        </div>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center">
+          O valor só é liberado ao vendedor após você confirmar o recebimento do equipamento.
+        </p>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      const itemsList = document.getElementById('cart-items-list');
+      const emptyState = document.getElementById('empty-cart-state');
+      const cartHeading = document.getElementById('cart-heading');
+      const cartBadge = document.getElementById('cart-badge-count').querySelector('span');
+      const summaryItemCount = document.getElementById('summary-item-count');
+      const summarySubtotal = document.getElementById('summary-subtotal');
+      const summaryShipping = document.getElementById('summary-shipping');
+      const summaryTotal = document.getElementById('summary-total');
+      const summaryInstallments = document.getElementById('summary-installments');
+      const shippingRadios = Array.from(document.querySelectorAll('input[name="shipping"]'));
+
+      let discountRate = 0;
+
+      function formatCurrency(val) {
+        return 'R$ ' + val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function recalc() {
+        const items = Array.from(document.querySelectorAll('.cart-item'));
+        let totalQty = 0;
+        let subtotal = 0;
+
+        items.forEach(item => {
+          const unitPrice = Number(item.dataset.unitPrice);
+          const qty = Number(item.querySelector('[data-qty-val]').textContent);
+          const lineTotal = unitPrice * qty;
+          item.querySelector('[data-item-subtotal]').textContent = formatCurrency(lineTotal);
+          totalQty += qty;
+          subtotal += lineTotal;
+        });
+
+        const selectedShipping = shippingRadios.find(r => r.checked);
+        const shippingCost = totalQty > 0 && selectedShipping ? Number(selectedShipping.value) : 0;
+        const discountAmt = Math.round(subtotal * discountRate);
+        const total = Math.max(0, subtotal - discountAmt + shippingCost);
+
+        cartHeading.textContent = 'Seu Carrinho (' + totalQty + (totalQty === 1 ? ' item)' : ' itens)');
+        cartBadge.textContent = String(totalQty);
+        document.getElementById('btn-cart').setAttribute('aria-label', 'Carrinho de compras com ' + totalQty + ' itens');
+        summaryItemCount.textContent = String(totalQty);
+        summarySubtotal.textContent = formatCurrency(subtotal);
+        summaryShipping.textContent = formatCurrency(shippingCost);
+        summaryTotal.textContent = formatCurrency(total);
+        summaryInstallments.textContent = 'ou 12x de ' + formatCurrency(total / 12) + ' sem juros';
+
+        if (discountAmt > 0) {
+          document.getElementById('discount-row').classList.remove('hidden');
+          document.getElementById('discount-row').classList.add('flex');
+          document.getElementById('summary-discount').textContent = '- ' + formatCurrency(discountAmt);
+        }
+
+        itemsList.classList.toggle('hidden', totalQty === 0);
+        emptyState.classList.toggle('hidden', totalQty > 0);
+        emptyState.classList.toggle('flex', totalQty === 0);
+      }
+
+      document.querySelectorAll('.cart-item').forEach(item => {
+        const qtyEl = item.querySelector('[data-qty-val]');
+        item.querySelector('[data-qty-plus]').addEventListener('click', () => {
+          qtyEl.textContent = String(Number(qtyEl.textContent) + 1);
+          recalc();
+        });
+        item.querySelector('[data-qty-minus]').addEventListener('click', () => {
+          const cur = Number(qtyEl.textContent);
+          if (cur > 1) {
+            qtyEl.textContent = String(cur - 1);
+            recalc();
+          }
+        });
+        item.querySelector('[data-remove-item]').addEventListener('click', () => {
+          item.remove();
+          recalc();
+        });
+      });
+
+      shippingRadios.forEach(r => r.addEventListener('change', recalc));
+
+      document.getElementById('coupon-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const code = (document.getElementById('coupon-input').value || '').trim().toUpperCase();
+        if (code === 'STAGE10') {
+          discountRate = 0.1;
+          recalc();
+        }
+      });
+
+      document.getElementById('cep-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        recalc();
+      });
+    })();
+  </script>
+
+
+  <script src="../../js/navigation.js"></script>
+</body></html>

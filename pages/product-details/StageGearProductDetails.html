@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fender Player Stratocaster HSS — StageGear</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body min-h-screen flex flex-col antialiased">
+
+  <!-- Top Navigation Bar (Shell Parity with Marketplace) -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-xl">
+      <!-- Brand Logo -->
+      <a href="../marketplace/StageGearMarketplace.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+        <span class="w-9 h-9 rounded bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.5C7.6 2.5 4.5 5.4 4.5 9.6C4.5 14.3 8.9 19.6 11.2 21.3C11.7 21.7 12.3 21.7 12.8 21.3C15.1 19.6 19.5 14.3 19.5 9.6C19.5 5.4 16.4 2.5 12 2.5Z" fill="#F97316"></path>
+            <path d="M8.5 10.5V12.5M11 8.5V14.5M13.5 9.5V13.5M16 10.8V12.2" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">StageGear</span>
+      </a>
+
+      <!-- Central Search Bar -->
+      <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center flex-1 max-w-xl">
+        <span class="material-symbols-outlined absolute left-3.5 text-on-surface-muted text-title-md pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" aria-label="Buscar equipamentos" placeholder="Buscar guitarras, pedais, interfaces, microfones..." class="w-full pl-10 pr-24 py-2 rounded bg-surface-muted border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none transition-colors duration-state-change">
+        <button type="submit" aria-label="Buscar" class="absolute right-1.5 px-3 py-1 rounded-sm bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="text-label-sm">Buscar</span>
+        </button>
+      </form>
+
+      <!-- Right-side Actions -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden md:inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-surface hover:bg-surface-muted text-on-surface border border-outline hover:border-outline-strong font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,border-color,box-shadow] duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Anunciar Equipamento</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Favoritos" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface hover:bg-surface-muted text-on-surface border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="btn-cart" aria-label="Carrinho de compras com 2 itens" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface hover:bg-surface-muted text-on-surface border border-outline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+          <span id="cart-badge-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-accent text-on-accent font-headline">
+            <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">2</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Navegação estrutural" class="flex items-center flex-wrap gap-gutter-sm text-on-surface-muted">
+      <a href="../marketplace/StageGearMarketplace.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-md">Catálogo</span>
+      </a>
+      <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+      <a href="../marketplace/StageGearMarketplace.html" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+        <span data-design-text-token="body-sm">Cordas (Guitarras &amp; Violões)</span>
+      </a>
+      <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Fender Player Stratocaster HSS</span>
+    </nav>
+
+    <!-- Product Detail 2-Column Layout -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Column (7 cols): Photo Gallery + Description + Technical Specs -->
+      <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+
+        <!-- Photo Gallery -->
+        <div class="bg-surface border border-outline rounded-md p-4 flex flex-col gap-gutter-md">
+          <div class="relative aspect-[4/3] rounded overflow-hidden bg-surface border border-outline">
+            <img id="gallery-main-img" src="../../images/prod_fender_strat.jpg" alt="Fender Player Stratocaster HSS — Vista principal" class="w-full h-full object-cover">
+            <span data-component-id="badge-status-mint" data-component-type="badge" data-component-variant="status" class="absolute top-4 left-4 inline-flex items-center px-3 py-1 rounded-full bg-primary text-on-primary font-label">
+              <span data-design-text-token="label-sm" class="text-label-sm">Seminovo (Mint)</span>
+            </span>
+          </div>
+
+          <!-- Thumbnail Strip -->
+          <div class="grid grid-cols-4 gap-gutter-md" role="list" aria-label="Galeria de fotos do produto">
+            <button type="button" data-gallery-src="../../images/prod_fender_strat.jpg" data-gallery-alt="Fender Player Stratocaster HSS — Vista principal" class="gallery-thumb aspect-[4/3] rounded overflow-hidden border-2 border-accent bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent hover:scale-105 transition-[transform,border-color] duration-state-change">
+              <img src="../../images/prod_fender_strat.jpg" alt="Vista frontal" class="w-full h-full object-cover">
+            </button>
+            <button type="button" data-gallery-src="../../images/strat_detail_pickups.jpg" data-gallery-alt="Detalhe dos captadores HSS e ponte tremolo" class="gallery-thumb aspect-[4/3] rounded overflow-hidden border border-outline hover:border-outline-strong bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent hover:scale-105 transition-[transform,border-color] duration-state-change">
+              <img src="../../images/strat_detail_pickups.jpg" alt="Captadores e ponte" class="w-full h-full object-cover">
+            </button>
+            <button type="button" data-gallery-src="../../images/strat_detail_headstock.jpg" data-gallery-alt="Headstock em maple e tarraxas originais Fender" class="gallery-thumb aspect-[4/3] rounded overflow-hidden border border-outline hover:border-outline-strong bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent hover:scale-105 transition-[transform,border-color] duration-state-change">
+              <img src="../../images/strat_detail_headstock.jpg" alt="Headstock e tarraxas" class="w-full h-full object-cover">
+            </button>
+            <button type="button" data-gallery-src="../../images/strat_detail_neck.jpg" data-gallery-alt="Braço em maple acetinado e 22 trastes medium jumbo" class="gallery-thumb aspect-[4/3] rounded overflow-hidden border border-outline hover:border-outline-strong bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent hover:scale-105 transition-[transform,border-color] duration-state-change">
+              <img src="../../images/strat_detail_neck.jpg" alt="Braço e escala" class="w-full h-full object-cover">
+            </button>
+          </div>
+        </div>
+
+        <!-- Description & Luthier Verification -->
+        <div class="bg-surface border border-outline rounded-md p-6 flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Descrição do Equipamento
+            </h2>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm" class="text-label-sm">Laudo Técnico Aprovado</span>
+            </span>
+          </div>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface max-w-prose text-pretty">
+            Fender Player Stratocaster HSS fabricada no México em 2022, acabamento 3-Color Sunburst impecável, sem marcas de uso ou batidas. Regulada recentemente em luthieria credenciada com encordoamento 0.10 novo, ação baixa e oitavas ajustadas.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty">
+            Acompanha alavanca original, chaves de regulagem e bag acolchoado Fender. Pronta para palco ou estúdio, com humbucker na ponte para timbres encorpados e dois single-coils Player Series para estalo clássico de Stratocaster.
+          </p>
+
+          <!-- Inspection Checklist -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md pt-gutter-sm">
+            <div class="rounded bg-canvas-bg border border-outline p-3 flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Trastes 98%</span>
+            </div>
+            <div class="rounded bg-canvas-bg border border-outline p-3 flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Eletrônica 100%</span>
+            </div>
+            <div class="rounded bg-canvas-bg border border-outline p-3 flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Tensor Regulado</span>
+            </div>
+            <div class="rounded bg-canvas-bg border border-outline p-3 flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Peças Originais</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Specifications Table -->
+        <div class="bg-surface border border-outline rounded-md p-6 flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Especificações Técnicas
+          </h2>
+
+          <div class="border border-outline rounded overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <tbody class="divide-y divide-outline">
+                <tr class="bg-canvas-bg">
+                  <th scope="row" data-design-text-token="label-md" class="px-4 py-3 font-label text-label-md text-on-surface-muted w-2/5">Marca</th>
+                  <td data-design-text-token="body-md" class="px-4 py-3 font-body text-body-md text-on-surface">Fender</td>
+                </tr>
+                <tr class="bg-surface">
+                  <th scope="row" data-design-text-token="label-md" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Modelo</th>
+                  <td data-design-text-token="mono-sm" class="px-4 py-3 font-mono text-mono-sm text-on-surface">Player Stratocaster HSS (0144522500)</td>
+                </tr>
+                <tr class="bg-canvas-bg">
+                  <th scope="row" data-design-text-token="label-md" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Ano de Fabricação</th>
+                  <td data-design-text-token="body-md" class="px-4 py-3 font-body text-body-md text-on-surface tabular-nums">2022</td>
+                </tr>
+                <tr class="bg-surface">
+                  <th scope="row" data-design-text-token="label-md" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Estado de Conservação</th>
+                  <td data-design-text-token="body-md" class="px-4 py-3 font-body text-body-md text-on-surface">Seminovo (Mint) — Sem marcas</td>
+                </tr>
+                <tr class="bg-canvas-bg">
+                  <th scope="row" data-design-text-token="label-md" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Corpo &amp; Braço</th>
+                  <td data-design-text-token="body-md" class="px-4 py-3 font-body text-body-md text-on-surface">Alder / Maple Modern &#34;C&#34; (22 trastes)</td>
+                </tr>
+                <tr class="bg-surface">
+                  <th scope="row" data-design-text-token="label-md" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Captadores</th>
+                  <td data-design-text-token="body-md" class="px-4 py-3 font-body text-body-md text-on-surface">1x Player Series Humbucker + 2x Single-Coil Alnico 5</td>
+                </tr>
+                <tr class="bg-canvas-bg">
+                  <th scope="row" data-design-text-token="label-md" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Origem</th>
+                  <td data-design-text-token="body-md" class="px-4 py-3 font-body text-body-md text-on-surface">Ensenada, México</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column (5 cols): Sticky Purchase & Seller Panel -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-24 flex flex-col gap-gutter-lg">
+
+        <!-- Purchase Card -->
+        <div class="bg-surface border border-outline rounded-md p-6 flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span data-component-id="badge-status-mint" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary text-on-primary font-label">
+              <span data-design-text-token="label-sm" class="text-label-sm">Seminovo</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">ID #SG-8492</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+              Fender Player Stratocaster HSS — 3-Color Sunburst
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+              <span>São Paulo, SP — Moema</span>
+            </p>
+          </div>
+
+          <div class="border-y border-outline py-gutter-lg flex flex-col gap-gutter-xs">
+            <p data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums">
+              R$ 5.890,00
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">
+              ou 12x de R$ 490,83 sem juros no cartão
+            </p>
+          </div>
+
+          <!-- Primary Action Buttons -->
+          <div class="flex flex-col gap-gutter-sm">
+            <button id="btn-add-cart-detail" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 hover:-translate-y-0.5 active:translate-y-0 hover:shadow-md transition-[transform,background-color,box-shadow] duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_cart</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Adicionar ao Carrinho</span>
+            </button>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Negociar</span>
+              </button>
+
+              <button id="btn-save-fav" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-surface hover:bg-surface-muted text-on-surface border border-outline hover:border-outline-strong font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,border-color,box-shadow] duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">favorite</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Favoritar</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Shipping & Buyer Protection -->
+          <div class="rounded bg-canvas-bg border border-outline p-4 flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-accent text-title-lg shrink-0" aria-hidden="true">local_shipping</span>
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Frete Segurado para todo o Brasil</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Envio em embalagem reforçada em até 24h úteis.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-gutter-sm border-t border-outline pt-gutter-md">
+              <span class="material-symbols-outlined text-success text-title-lg shrink-0" aria-hidden="true">verified_user</span>
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Compra Segura StageGear</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Seu pagamento fica protegido até você testar o instrumento.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seller Info Card -->
+        <div class="bg-surface border border-outline rounded-md p-5 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md shrink-0">
+              EP
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs flex-wrap">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Estúdio Paulista Gear</h3>
+                <span class="material-symbols-outlined text-success text-label-lg" aria-label="Vendedor verificado">verified</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">
+                4.9 ★ (42 vendas) • Responde em 15 min
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </section>
+
+    <!-- Related Gear Section -->
+    <section class="border-t border-outline pt-section flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          Equipamentos Relacionados
+        </h2>
+        <a href="../marketplace/StageGearMarketplace.html" class="font-label text-label-md text-on-accent-soft hover:underline">
+          Ver todo o catálogo
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Related 1: Fender Blues Junior IV -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline hover:border-outline-strong rounded-md overflow-hidden flex flex-col transition-colors duration-state-change group hover:-translate-y-1 hover:shadow-lg hover:border-accent/60 transition-[transform,box-shadow,border-color] duration-surface-enter ease-surface-enter">
+          <div class="relative aspect-[4/3] bg-surface border-b border-outline overflow-hidden">
+            <img src="../../images/prod_tube_amp.jpg" alt="Fender Blues Junior IV" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+            <span data-component-id="badge-status-mint" data-component-type="badge" data-component-variant="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-primary text-on-primary font-label">
+              <span data-design-text-token="label-sm" class="text-label-sm">Seminovo</span>
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface group-hover:text-accent-hover transition-colors duration-state-change">Fender Blues Junior IV</h3>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">Valvulado</span>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">15W</span>
+            </div>
+            <div class="mt-auto pt-gutter-sm flex flex-col gap-gutter-xs">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">R$ 5.490,00</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+                <span>Rio de Janeiro, RJ</span>
+              </p>
+            </div>
+          </div>
+          <footer class="p-4 pt-0 flex items-center gap-gutter-sm">
+            <a href="../marketplace/StageGearMarketplace.html" class="flex-1 text-center px-3 py-2 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="text-label-md">Ver Detalhes</span>
+            </a>
+            <button type="button" aria-label="Negociar no WhatsApp" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp font-headline transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-md" class="text-label-md">Negociar</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Related 2: Boss BD-2 Blues Driver -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline hover:border-outline-strong rounded-md overflow-hidden flex flex-col transition-colors duration-state-change group hover:-translate-y-1 hover:shadow-lg hover:border-accent/60 transition-[transform,box-shadow,border-color] duration-surface-enter ease-surface-enter">
+          <div class="relative aspect-[4/3] bg-surface border-b border-outline overflow-hidden">
+            <img src="../../images/prod_boss_pedal.jpg" alt="Boss BD-2 Blues Driver" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+            <span data-component-id="badge-status-new" data-component-type="badge" data-component-variant="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-accent text-on-accent font-label">
+              <span data-design-text-token="label-sm" class="text-label-sm">Novo</span>
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface group-hover:text-accent-hover transition-colors duration-state-change">Boss BD-2 Blues Driver</h3>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">Overdrive</span>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">9V DC</span>
+            </div>
+            <div class="mt-auto pt-gutter-sm flex flex-col gap-gutter-xs">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">R$ 890,00</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+                <span>Curitiba, PR</span>
+              </p>
+            </div>
+          </div>
+          <footer class="p-4 pt-0 flex items-center gap-gutter-sm">
+            <a href="../marketplace/StageGearMarketplace.html" class="flex-1 text-center px-3 py-2 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="text-label-md">Ver Detalhes</span>
+            </a>
+            <button type="button" aria-label="Negociar no WhatsApp" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp font-headline transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-md" class="text-label-md">Negociar</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Related 3: Shure SM7B -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline hover:border-outline-strong rounded-md overflow-hidden flex flex-col transition-colors duration-state-change group hover:-translate-y-1 hover:shadow-lg hover:border-accent/60 transition-[transform,box-shadow,border-color] duration-surface-enter ease-surface-enter">
+          <div class="relative aspect-[4/3] bg-surface border-b border-outline overflow-hidden">
+            <img src="../../images/prod_shure_mic.jpg" alt="Shure SM7B Microfone Estúdio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+            <span data-component-id="badge-status-new" data-component-type="badge" data-component-variant="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-accent text-on-accent font-label">
+              <span data-design-text-token="label-sm" class="text-label-sm">Novo</span>
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface group-hover:text-accent-hover transition-colors duration-state-change">Shure SM7B Microfone Estúdio</h3>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">Cardioide</span>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">XLR</span>
+            </div>
+            <div class="mt-auto pt-gutter-sm flex flex-col gap-gutter-xs">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">R$ 3.190,00</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+                <span>Belo Horizonte, MG</span>
+              </p>
+            </div>
+          </div>
+          <footer class="p-4 pt-0 flex items-center gap-gutter-sm">
+            <a href="../marketplace/StageGearMarketplace.html" class="flex-1 text-center px-3 py-2 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="text-label-md">Ver Detalhes</span>
+            </a>
+            <button type="button" aria-label="Negociar no WhatsApp" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-whatsapp hover:bg-whatsapp-hover text-on-whatsapp font-headline transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-md" class="text-label-md">Negociar</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const mainImg = document.getElementById('gallery-main-img');
+      const thumbs = Array.from(document.querySelectorAll('.gallery-thumb'));
+      thumbs.forEach(btn => {
+        btn.addEventListener('click', function () {
+          mainImg.src = this.dataset.gallerySrc;
+          mainImg.alt = this.dataset.galleryAlt;
+          thumbs.forEach(t => {
+            t.classList.remove('border-2', 'border-accent');
+            t.classList.add('border', 'border-outline');
+          });
+          this.classList.remove('border', 'border-outline');
+          this.classList.add('border-2', 'border-accent');
+        });
+      });
+
+      let cartCount = 2;
+      const addCartBtn = document.getElementById('btn-add-cart-detail');
+      const cartBadge = document.getElementById('cart-badge-count').querySelector('span');
+      addCartBtn.addEventListener('click', function () {
+        cartCount += 1;
+        cartBadge.textContent = String(cartCount);
+        document.getElementById('btn-cart').setAttribute('aria-label', 'Carrinho de compras com ' + cartCount + ' itens');
+        this.querySelector('span:last-child').textContent = 'Adicionado ao Carrinho';
+      });
+
+      const favBtn = document.getElementById('btn-save-fav');
+      let isFav = false;
+      favBtn.addEventListener('click', function () {
+        isFav = !isFav;
+        const icon = this.querySelector('.material-symbols-outlined');
+        const label = this.querySelector('span:last-child');
+        if (isFav) {
+          icon.style.fontVariationSettings = "'FILL' 1";
+          icon.classList.remove('text-on-surface-muted');
+          icon.classList.add('text-accent');
+          label.textContent = 'Salvo';
+        } else {
+          icon.style.fontVariationSettings = "'FILL' 0";
+          icon.classList.remove('text-accent');
+          icon.classList.add('text-on-surface-muted');
+          label.textContent = 'Favoritar';
+        }
+      });
+    })();
+  </script>
+
+
+  <script src="../../js/navigation.js"></script>
+</body></html>

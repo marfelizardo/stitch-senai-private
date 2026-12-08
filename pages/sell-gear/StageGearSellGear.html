@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anunciar Equipamento — StageGear</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body min-h-screen flex flex-col antialiased">
+
+  <!-- Focused Task Flow Header -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../marketplace/StageGearMarketplace.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Voltar ao Catálogo</span>
+        </a>
+
+        <span class="h-5 w-px bg-outline hidden sm:inline-block" aria-hidden="true"></span>
+
+        <a href="../marketplace/StageGearMarketplace.html" class="hidden sm:flex items-center gap-gutter-sm shrink-0">
+          <span class="w-8 h-8 rounded bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2.5C7.6 2.5 4.5 5.4 4.5 9.6C4.5 14.3 8.9 19.6 11.2 21.3C11.7 21.7 12.3 21.7 12.8 21.3C15.1 19.6 19.5 14.3 19.5 9.6C19.5 5.4 16.4 2.5 12 2.5Z" fill="#F97316"></path>
+              <path d="M8.5 10.5V12.5M11 8.5V14.5M13.5 9.5V13.5M16 10.8V12.2" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">StageGear</span>
+        </a>
+      </div>
+
+      <!-- Step Indicator -->
+      <ol class="hidden md:flex items-center gap-gutter-lg" aria-label="Etapas do anúncio">
+        <li class="flex items-center gap-gutter-xs text-on-surface">
+          <span class="w-5 h-5 rounded-full bg-accent text-on-accent inline-flex items-center justify-center font-headline text-label-sm">1</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Equipamento</span>
+        </li>
+        <li class="text-on-surface-muted" aria-hidden="true">
+          <span class="material-symbols-outlined text-label-lg">chevron_right</span>
+        </li>
+        <li class="flex items-center gap-gutter-xs text-on-surface-muted">
+          <span class="w-5 h-5 rounded-full bg-surface-muted text-on-surface-muted inline-flex items-center justify-center font-headline text-label-sm">2</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Fotos &amp; Estado</span>
+        </li>
+        <li class="text-on-surface-muted" aria-hidden="true">
+          <span class="material-symbols-outlined text-label-lg">chevron_right</span>
+        </li>
+        <li class="flex items-center gap-gutter-xs text-on-surface-muted">
+          <span class="w-5 h-5 rounded-full bg-surface-muted text-on-surface-muted inline-flex items-center justify-center font-headline text-label-sm">3</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Preço &amp; Envio</span>
+        </li>
+      </ol>
+
+      <!-- Free Listing Badge -->
+      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success-soft text-on-success-soft font-label">
+        <span class="material-symbols-outlined text-label-md" aria-hidden="true">sell</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">Anúncio Grátis</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <div class="flex flex-col gap-gutter-xs">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+        Anunciar Equipamento
+      </h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+        Preencha os dados técnicos do seu instrumento ou equipamento de áudio para alcançar músicos verificados em todo o Brasil.
+      </p>
+    </div>
+
+    <form id="sell-gear-form" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Column (7 cols): Listing Details Form -->
+      <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+
+        <!-- Section 1: Gear Information -->
+        <section class="bg-surface border border-outline rounded-md p-6 flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm border-b border-outline pb-gutter-md">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-headline text-label-md">1</span>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Informações do Equipamento</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <label for="gear-title" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Título do Anúncio</label>
+              <input id="gear-title" type="text" required value="Fender Blues Junior IV Valvulado 15W" placeholder="Ex.: Fender Player Stratocaster HSS" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline text-body-md text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="gear-category" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Categoria</label>
+              <select id="gear-category" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline text-body-md text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+                <option value="Cordas">Cordas (Guitarras &amp; Violões)</option>
+                <option value="Teclados">Teclados &amp; Synths</option>
+                <option value="Áudio">Áudio &amp; Estúdio</option>
+                <option value="Pedais">Pedais &amp; Efeitos</option>
+                <option value="Bateria">Bateria &amp; Percussão</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="gear-brand" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Marca</label>
+              <select id="gear-brand" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline text-body-md text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+                <option value="Fender">Fender</option>
+                <option value="Boss">Boss</option>
+                <option value="Shure">Shure</option>
+                <option value="Yamaha">Yamaha</option>
+                <option value="Roland">Roland</option>
+                <option value="Outra">Outra Marca</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="gear-model" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Modelo</label>
+              <input id="gear-model" type="text" value="Blues Junior IV" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline font-mono text-mono-sm text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="gear-year" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Ano de Fabricação</label>
+              <input id="gear-year" type="text" value="2021" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline font-mono text-mono-sm text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+            </div>
+
+            <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Estado de Conservação</span>
+              <div class="grid grid-cols-3 gap-gutter-sm" id="condition-selector">
+                <button type="button" data-cond="Novo" class="cond-btn px-3 py-2 rounded border border-outline bg-surface text-on-surface font-label text-label-md transition-colors duration-state-change">
+                  Novo
+                </button>
+                <button type="button" data-cond="Seminovo" class="cond-btn px-3 py-2 rounded border-2 border-accent bg-accent-soft/40 text-on-surface font-label text-label-md transition-colors duration-state-change">
+                  Seminovo (Mint)
+                </button>
+                <button type="button" data-cond="Usado" class="cond-btn px-3 py-2 rounded border border-outline bg-surface text-on-surface font-label text-label-md transition-colors duration-state-change">
+                  Usado
+                </button>
+              </div>
+            </div>
+
+            <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <label for="gear-desc" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Descrição &amp; Detalhes Técnicos</label>
+              <textarea id="gear-desc" rows="3" placeholder="Descreva regulagens, acessórios inclusos, histórico de uso e especificações..." class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline text-body-md text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">Amplificador valvulado 15W em ótimo estado, válvulas EL84 revisadas recentemente. Acompanha capa protetora original.</textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Photos -->
+        <section class="bg-surface border border-outline rounded-md p-6 flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between border-b border-outline pb-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-headline text-label-md">2</span>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Fotos do Equipamento</h2>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Até 8 fotos</span>
+          </div>
+
+          <div class="border-2 border-dashed border-outline-strong rounded-md bg-canvas-bg p-6 flex flex-col items-center text-center gap-gutter-sm">
+            <span class="w-11 h-11 rounded-full bg-accent-soft text-on-accent-soft inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_a_photo</span>
+            </span>
+            <p data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">
+              Arraste suas fotos ou clique para selecionar
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted max-w-md">
+              Inclua foto frontal, painel de controles, número de série e eventuais marcas de uso.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-4 gap-gutter-md">
+            <div class="relative aspect-[4/3] rounded border-2 border-accent overflow-hidden bg-surface">
+              <img src="../../images/prod_tube_amp.jpg" alt="Foto principal" class="w-full h-full object-cover">
+              <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm">Capa</span>
+            </div>
+            <div class="aspect-[4/3] rounded border border-dashed border-outline-strong bg-canvas-bg flex items-center justify-center text-on-surface-muted">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">image</span>
+            </div>
+            <div class="aspect-[4/3] rounded border border-dashed border-outline-strong bg-canvas-bg flex items-center justify-center text-on-surface-muted">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">image</span>
+            </div>
+            <div class="aspect-[4/3] rounded border border-dashed border-outline-strong bg-canvas-bg flex items-center justify-center text-on-surface-muted">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">image</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Price & Location -->
+        <section class="bg-surface border border-outline rounded-md p-6 flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm border-b border-outline pb-gutter-md">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-headline text-label-md">3</span>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Preço, Localização &amp; Envio</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="gear-price" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Valor do Equipamento (R$)</label>
+              <input id="gear-price" type="number" min="100" step="10" required value="5490" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline font-mono text-mono-sm text-on-surface tabular-nums focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+            </div>
+
+            <div class="rounded bg-canvas-bg border border-outline px-4 py-2.5 flex flex-col justify-center">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Você recebe (taxa de 7%)</span>
+              <span id="seller-payout" data-design-text-token="title-md" class="font-headline text-title-md text-success tabular-nums">R$ 5.105,70</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="gear-city" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Cidade / UF</label>
+              <input id="gear-city" type="text" required value="Rio de Janeiro, RJ" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline text-body-md text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="gear-whatsapp" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">WhatsApp para Negociação</label>
+              <input id="gear-whatsapp" type="tel" required value="(21) 99123-4567" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline font-mono text-mono-sm text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+            </div>
+
+            <div class="sm:col-span-2 pt-gutter-xs">
+              <label class="flex items-start gap-gutter-sm cursor-pointer">
+                <input type="checkbox" checked class="mt-0.5 rounded-sm border-outline-strong text-accent focus:ring-accent">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                  Ativar Compra Segura StageGear com etiqueta de frete segurado e proteção contra fraudes.
+                </span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column (5 cols, sticky): Live Card Preview & Publish Actions -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-24 flex flex-col gap-gutter-lg">
+        <div class="bg-surface border border-outline rounded-md p-6 flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between border-b border-outline pb-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Prévia no Catálogo</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Atualização em tempo real</span>
+          </div>
+
+          <!-- Live Product Card Preview -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-md overflow-hidden flex flex-col group hover:-translate-y-1 hover:shadow-lg hover:border-accent/60 transition-[transform,box-shadow,border-color] duration-surface-enter ease-surface-enter">
+            <div class="relative aspect-[4/3] bg-surface border-b border-outline overflow-hidden">
+              <img src="../../images/prod_tube_amp.jpg" alt="Prévia do equipamento" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+              <span id="preview-cond-badge" data-component-id="badge-status-mint" data-component-type="badge" data-component-variant="status" class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-primary text-on-primary font-label">
+                <span data-design-text-token="label-sm" class="text-label-sm">Seminovo</span>
+              </span>
+            </div>
+
+            <div class="p-4 flex flex-col gap-gutter-sm">
+              <h3 id="preview-title" data-design-text-token="title-md" class="font-headline text-title-md text-on-surface group-hover:text-accent-hover transition-colors duration-state-change">
+                Fender Blues Junior IV Valvulado 15W
+              </h3>
+
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span id="preview-brand" data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">Fender</span>
+                <span id="preview-year" data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm tabular-nums">2021</span>
+              </div>
+
+              <p id="preview-price" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums pt-gutter-xs">
+                R$ 5.490,00
+              </p>
+              <p id="preview-city" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+                <span>Rio de Janeiro, RJ</span>
+              </p>
+            </div>
+          </article>
+
+          <!-- Publish & Draft CTAs -->
+          <div class="flex flex-col gap-gutter-sm">
+            <button id="btn-publish" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 hover:-translate-y-0.5 active:translate-y-0 hover:shadow-md transition-[transform,background-color,box-shadow] duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">publish</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Publicar Anúncio</span>
+            </button>
+
+            <button id="btn-save-draft" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-surface hover:bg-surface-muted text-on-surface border border-outline hover:border-outline-strong font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary hover:-translate-y-0.5 active:translate-y-0 hover:shadow-sm transition-[transform,background-color,border-color,box-shadow] duration-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg">Salvar Rascunho</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </form>
+  </main>
+
+  <!-- Listing Published Confirmation Modal -->
+  <dialog id="listing-published-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="publish-modal-title" class="w-full max-w-md rounded-lg bg-surface text-on-surface border border-outline p-6 shadow-2xl backdrop:bg-primary/60">
+    <div class="flex flex-col items-center text-center gap-gutter-md">
+      <span class="w-12 h-12 rounded-full bg-success-soft text-on-success-soft inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">verified</span>
+      </span>
+      <h2 id="publish-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+        Anúncio Publicado!
+      </h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+        Seu equipamento já está visível no catálogo StageGear para compradores em todo o Brasil.
+      </p>
+      <a href="../marketplace/StageGearMarketplace.html" class="w-full mt-gutter-sm inline-flex items-center justify-center px-5 py-2.5 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change">
+        <span data-design-text-token="label-lg" class="text-label-lg">Ver no Catálogo</span>
+      </a>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const titleInput = document.getElementById('gear-title');
+      const brandSelect = document.getElementById('gear-brand');
+      const yearInput = document.getElementById('gear-year');
+      const priceInput = document.getElementById('gear-price');
+      const cityInput = document.getElementById('gear-city');
+
+      const previewTitle = document.getElementById('preview-title');
+      const previewBrand = document.getElementById('preview-brand');
+      const previewYear = document.getElementById('preview-year');
+      const previewPrice = document.getElementById('preview-price');
+      const previewCity = document.getElementById('preview-city').querySelector('span:last-child');
+      const previewBadge = document.getElementById('preview-cond-badge').querySelector('span');
+      const sellerPayout = document.getElementById('seller-payout');
+
+      function formatBRL(val) {
+        const num = Number(val) || 0;
+        return 'R$ ' + num.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      titleInput.addEventListener('input', () => {
+        previewTitle.textContent = titleInput.value || 'Título do Equipamento';
+      });
+      brandSelect.addEventListener('change', () => {
+        previewBrand.textContent = brandSelect.value;
+      });
+      yearInput.addEventListener('input', () => {
+        previewYear.textContent = yearInput.value || '2025';
+      });
+      cityInput.addEventListener('input', () => {
+        previewCity.textContent = cityInput.value || 'São Paulo, SP';
+      });
+      priceInput.addEventListener('input', () => {
+        const val = Number(priceInput.value) || 0;
+        previewPrice.textContent = formatBRL(val);
+        sellerPayout.textContent = formatBRL(val * 0.93);
+      });
+
+      const condButtons = Array.from(document.querySelectorAll('.cond-btn'));
+      condButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+          condButtons.forEach(b => {
+            const active = b === this;
+            b.classList.toggle('border-2', active);
+            b.classList.toggle('border-accent', active);
+            b.classList.toggle('bg-accent-soft/40', active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-outline', !active);
+            b.classList.toggle('bg-surface', !active);
+          });
+          previewBadge.textContent = this.dataset.cond;
+        });
+      });
+
+      const publishModal = document.getElementById('listing-published-modal');
+      document.getElementById('sell-gear-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        publishModal.showModal();
+      });
+
+      document.getElementById('btn-save-draft').addEventListener('click', function () {
+        this.querySelector('span').textContent = 'Rascunho Salvo';
+      });
+    })();
+  </script>
+
+
+  <script src="../../js/navigation.js"></script>
+</body></html>

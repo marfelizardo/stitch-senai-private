@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar Compra — StageGear</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-canvas-bg text-on-surface font-body min-h-screen flex flex-col antialiased">
+
+  <!-- Focused Task Flow Header -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../shopping-cart/StageGearShoppingCart.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Voltar ao Carrinho</span>
+        </a>
+
+        <span class="h-5 w-px bg-outline hidden sm:inline-block" aria-hidden="true"></span>
+
+        <a href="../marketplace/StageGearMarketplace.html" class="hidden sm:flex items-center gap-gutter-sm shrink-0">
+          <span class="w-8 h-8 rounded bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2.5C7.6 2.5 4.5 5.4 4.5 9.6C4.5 14.3 8.9 19.6 11.2 21.3C11.7 21.7 12.3 21.7 12.8 21.3C15.1 19.6 19.5 14.3 19.5 9.6C19.5 5.4 16.4 2.5 12 2.5Z" fill="#F97316"></path>
+              <path d="M8.5 10.5V12.5M11 8.5V14.5M13.5 9.5V13.5M16 10.8V12.2" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">StageGear</span>
+        </a>
+      </div>
+
+      <!-- Step Indicator -->
+      <ol class="hidden md:flex items-center gap-gutter-lg" aria-label="Etapas da compra">
+        <li class="flex items-center gap-gutter-xs text-success">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Carrinho</span>
+        </li>
+        <li class="text-on-surface-muted" aria-hidden="true">
+          <span class="material-symbols-outlined text-label-lg">chevron_right</span>
+        </li>
+        <li class="flex items-center gap-gutter-xs text-on-surface">
+          <span class="w-5 h-5 rounded-full bg-accent text-on-accent inline-flex items-center justify-center font-headline text-label-sm">2</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Entrega &amp; Pagamento</span>
+        </li>
+        <li class="text-on-surface-muted" aria-hidden="true">
+          <span class="material-symbols-outlined text-label-lg">chevron_right</span>
+        </li>
+        <li class="flex items-center gap-gutter-xs text-on-surface-muted">
+          <span class="w-5 h-5 rounded-full bg-surface-muted text-on-surface-muted inline-flex items-center justify-center font-headline text-label-sm">3</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Confirmação</span>
+        </li>
+      </ol>
+
+      <!-- Security Badge -->
+      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success-soft text-on-success-soft font-label">
+        <span class="material-symbols-outlined text-label-md" aria-hidden="true">lock</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">Ambiente Seguro</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+      Finalizar Compra
+    </h1>
+
+    <form id="checkout-form" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Column (7 cols): Delivery Address + Payment Method -->
+      <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+
+        <!-- Section 1: Delivery Address -->
+        <section class="bg-surface border border-outline rounded-md p-6 flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between border-b border-outline pb-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-headline text-label-md">1</span>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Dados de Entrega</h2>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Frete Segurado Expresso</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <label for="buyer-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Nome Completo</label>
+              <input id="buyer-name" type="text" required value="Rafael Mendes Oliveira" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline text-body-md text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="buyer-cpf" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">CPF</label>
+              <input id="buyer-cpf" type="text" required value="384.912.058-40" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline font-mono text-mono-sm text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="buyer-phone" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">WhatsApp / Celular</label>
+              <input id="buyer-phone" type="tel" required value="(11) 98432-1190" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline font-mono text-mono-sm text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="buyer-cep" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">CEP</label>
+              <input id="buyer-cep" type="text" required value="01310-100" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline font-mono text-mono-sm text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="buyer-city" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Cidade / UF</label>
+              <input id="buyer-city" type="text" required value="São Paulo, SP" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline text-body-md text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+            </div>
+
+            <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <label for="buyer-street" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Endereço</label>
+              <input id="buyer-street" type="text" required value="Av. Paulista, 1578 — Apto 42, Bela Vista" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline text-body-md text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Payment Method -->
+        <section class="bg-surface border border-outline rounded-md p-6 flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm border-b border-outline pb-gutter-md">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-headline text-label-md">2</span>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Forma de Pagamento</h2>
+          </div>
+
+          <!-- Payment Tabs -->
+          <div class="grid grid-cols-3 gap-gutter-sm" role="tablist" aria-label="Métodos de pagamento">
+            <button type="button" role="tab" aria-selected="true" data-pay-tab="card" class="pay-tab flex flex-col items-center gap-gutter-xs p-3 rounded border-2 border-accent bg-accent-soft/40 text-on-surface font-headline transition-colors duration-state-change hover:-translate-y-0.5 hover:shadow-sm transition-[transform,border-color,background-color,box-shadow] duration-state-change">
+              <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">credit_card</span>
+              <span data-design-text-token="label-md" class="text-label-md">Cartão de Crédito</span>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-pay-tab="pix" class="pay-tab flex flex-col items-center gap-gutter-xs p-3 rounded border border-outline hover:border-outline-strong bg-surface text-on-surface font-headline transition-colors duration-state-change hover:-translate-y-0.5 hover:shadow-sm transition-[transform,border-color,background-color,box-shadow] duration-state-change">
+              <span class="material-symbols-outlined text-title-lg text-success" aria-hidden="true">qr_code_2</span>
+              <span data-design-text-token="label-md" class="text-label-md">Pix (5% OFF)</span>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-pay-tab="boleto" class="pay-tab flex flex-col items-center gap-gutter-xs p-3 rounded border border-outline hover:border-outline-strong bg-surface text-on-surface font-headline transition-colors duration-state-change hover:-translate-y-0.5 hover:shadow-sm transition-[transform,border-color,background-color,box-shadow] duration-state-change">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-md" class="text-label-md">Boleto Bancário</span>
+            </button>
+          </div>
+
+          <!-- Panel: Credit Card -->
+          <div id="panel-card" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <label for="card-number" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Número do Cartão</label>
+              <input id="card-number" type="text" value="5412 •••• •••• 8834" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline font-mono text-mono-sm text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+            </div>
+
+            <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <label for="card-holder" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Nome Impresso no Cartão</label>
+              <input id="card-holder" type="text" value="RAFAEL M OLIVEIRA" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline text-body-md text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="card-exp" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Validade</label>
+              <input id="card-exp" type="text" value="09/29" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline font-mono text-mono-sm text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="card-cvv" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Código de Segurança (CVV)</label>
+              <input id="card-cvv" type="text" value="418" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline font-mono text-mono-sm text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+            </div>
+
+            <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <label for="card-installments" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Parcelamento</label>
+              <select id="card-installments" class="w-full px-3.5 py-2.5 rounded bg-surface-muted border border-outline text-body-md text-on-surface focus:bg-surface focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none">
+                <option value="12">12x de R$ 570,42 sem juros (Total R$ 6.845,00)</option>
+                <option value="6">6x de R$ 1.140,83 sem juros (Total R$ 6.845,00)</option>
+                <option value="3">3x de R$ 2.281,67 sem juros (Total R$ 6.845,00)</option>
+                <option value="1">1x à vista de R$ 6.845,00</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Panel: Pix (hidden by default) -->
+          <div id="panel-pix" class="hidden rounded bg-canvas-bg border border-outline p-5 flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm text-success">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Aprovação imediata com 5% de desconto</p>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              Ao confirmar o pedido, geramos o código Pix Copia e Cola e QR Code com validade de 30 minutos. O envio é liberado na hora.
+            </p>
+          </div>
+
+          <!-- Panel: Boleto (hidden by default) -->
+          <div id="panel-boleto" class="hidden rounded bg-canvas-bg border border-outline p-5 flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm text-on-surface">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted" aria-hidden="true">schedule</span>
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Compensação em até 2 dias úteis</p>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              O boleto bancário será gerado após a finalização do pedido. Os equipamentos ficam reservados durante o prazo de vencimento.
+            </p>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column (5 cols, sticky): Order Summary & Pay CTA -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-24 bg-surface border border-outline rounded-md p-6 flex flex-col gap-gutter-lg">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface border-b border-outline pb-gutter-md">
+          Resumo do Pedido
+        </h2>
+
+        <!-- Compact Item List -->
+        <div class="flex flex-col gap-gutter-md divide-y divide-outline">
+          <div class="flex items-center gap-gutter-md">
+            <img src="../../images/prod_fender_strat.jpg" alt="Fender Player Stratocaster HSS" class="w-16 h-12 rounded border border-outline object-cover shrink-0">
+            <div class="flex-1 min-w-0">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Fender Player Stratocaster HSS</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Qtd: 1 • Seminovo</p>
+            </div>
+            <p data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tabular-nums shrink-0">R$ 5.890,00</p>
+          </div>
+
+          <div class="pt-gutter-md flex items-center gap-gutter-md">
+            <img src="../../images/prod_boss_pedal.jpg" alt="Boss BD-2 Blues Driver" class="w-16 h-12 rounded border border-outline object-cover shrink-0">
+            <div class="flex-1 min-w-0">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Boss BD-2 Blues Driver</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Qtd: 1 • Novo</p>
+            </div>
+            <p data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tabular-nums shrink-0">R$ 890,00</p>
+          </div>
+        </div>
+
+        <!-- Totals -->
+        <div class="flex flex-col gap-gutter-sm border-y border-outline py-gutter-lg">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Subtotal (2 itens)</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">R$ 6.780,00</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Frete Segurado Expresso</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">R$ 65,00</span>
+          </div>
+          <div id="pix-discount-row" class="hidden items-center justify-between text-success">
+            <span data-design-text-token="body-md" class="font-body text-body-md">Desconto Pix (5%)</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md tabular-nums">- R$ 342,25</span>
+          </div>
+        </div>
+
+        <div class="flex items-baseline justify-between">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Total a Pagar</span>
+          <span id="checkout-total" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">R$ 6.845,00</span>
+        </div>
+
+        <button id="btn-pay-now" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-4 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 hover:-translate-y-0.5 active:translate-y-0 hover:shadow-md transition-[transform,background-color,box-shadow] duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+          <span id="btn-pay-label" data-design-text-token="label-lg" class="text-label-lg tabular-nums">Pagar R$ 6.845,00</span>
+        </button>
+
+        <div class="rounded bg-canvas-bg border border-outline p-4 flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-success text-title-lg shrink-0" aria-hidden="true">verified_user</span>
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Garantia Compra Segura StageGear</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+              Você tem 7 dias após o recebimento para testar os equipamentos antes do repasse ao vendedor.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+    </form>
+  </main>
+
+  <!-- Order Confirmation Modal -->
+  <dialog id="order-confirmed-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="confirm-modal-title" class="w-full max-w-md rounded-lg bg-surface text-on-surface border border-outline p-6 shadow-2xl backdrop:bg-primary/60">
+    <div class="flex flex-col items-center text-center gap-gutter-md">
+      <span class="w-12 h-12 rounded-full bg-success-soft text-on-success-soft inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+      </span>
+      <h2 id="confirm-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+        Pedido Confirmado!
+      </h2>
+      <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">
+        Pedido #SG-2026-9041
+      </p>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+        Os vendedores já foram notificados para preparar o envio segurado. Você receberá o código de rastreio por e-mail e WhatsApp.
+      </p>
+      <a href="../marketplace/StageGearMarketplace.html" class="w-full mt-gutter-sm inline-flex items-center justify-center px-5 py-2.5 rounded bg-accent hover:bg-accent-hover text-on-accent font-headline transition-colors duration-state-change">
+        <span data-design-text-token="label-lg" class="text-label-lg">Voltar ao Catálogo</span>
+      </a>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('.pay-tab'));
+      const panels = {
+        card: document.getElementById('panel-card'),
+        pix: document.getElementById('panel-pix'),
+        boleto: document.getElementById('panel-boleto')
+      };
+      const pixRow = document.getElementById('pix-discount-row');
+      const totalEl = document.getElementById('checkout-total');
+      const payLabel = document.getElementById('btn-pay-label');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', function () {
+          const target = this.dataset.payTab;
+          tabs.forEach(t => {
+            const active = t.dataset.payTab === target;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('border-2', active);
+            t.classList.toggle('border-accent', active);
+            t.classList.toggle('bg-accent-soft/40', active);
+            t.classList.toggle('border', !active);
+            t.classList.toggle('border-outline', !active);
+            t.classList.toggle('bg-surface', !active);
+          });
+
+          Object.keys(panels).forEach(key => {
+            const show = key === target;
+            panels[key].classList.toggle('hidden', !show);
+            if (key !== 'card') {
+              panels[key].classList.toggle('flex', show);
+            }
+          });
+
+          if (target === 'pix') {
+            pixRow.classList.remove('hidden');
+            pixRow.classList.add('flex');
+            totalEl.textContent = 'R$ 6.502,75';
+            payLabel.textContent = 'Pagar R$ 6.502,75 com Pix';
+          } else {
+            pixRow.classList.add('hidden');
+            pixRow.classList.remove('flex');
+            totalEl.textContent = 'R$ 6.845,00';
+            payLabel.textContent = 'Pagar R$ 6.845,00';
+          }
+        });
+      });
+
+      const confirmModal = document.getElementById('order-confirmed-modal');
+      document.getElementById('checkout-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        confirmModal.showModal();
+      });
+    })();
+  </script>
+
+
+  <script src="../../js/navigation.js"></script>
+</body></html>
